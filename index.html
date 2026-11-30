@@ -3387,7 +3387,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbz-V4gmhbYD02o_hbYT7O0fT5nRF8Dc8_Xp6B5gnQm0JIXaJaJYWkjPDRCiblmgafrOwg/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbxuLWPXx_T96fLgPhqe-7rJVZ_jreumlRk4MyfYIwVj1EQ39xFEigs-iXXtJ7HoAfzlUg/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -12929,14 +12929,13 @@
           computeYearlyEstafetRekapProduksi2026();
       }
 
-      // MESIN KALKULASI ESTAFET 12 BULAN (0 DETIK / INSTAN)
+      // MESIN KALKULASI ESTAFET 12 BULAN (DARI FILE TRANSAKSI BERSIH)
       function computeYearlyEstafetRekapProduksi2026() {
           if (!window.rekapMutasi2026RawData) return;
 
           const raw = window.rekapMutasi2026RawData;
           const baseline = raw.baseline || [];
-          const omList = raw.omList || [];
-          const kirimList = raw.kirimList || [];
+          const transList = raw.transList || [];
 
           // Kamus Harga Satuan HJJ dari Master Barang
           const priceMap = new Map();
@@ -12949,15 +12948,22 @@
               if (!priceMap.has(kd)) priceMap.set(kd, rawHjj);
           });
 
-          // Himpun seluruh item unik
-          const itemMap = new Map(); // Kunci: Unit + '|' + Kode + '|' + Motif
+          // Cek Status Saklar Multi-Link Antar-Unit
+          const isMultiLinkOn = document.getElementById('chk-rp-multilink')?.checked ?? true;
+
+          const getItemKey = (u, kd, mtf) => {
+              if (isMultiLinkOn) return `ALL_UNIT|${kd.toUpperCase()}|${mtf.toUpperCase()}`;
+              return `${u.toUpperCase()}|${kd.toUpperCase()}|${mtf.toUpperCase()}`;
+          };
+
+          const itemMap = new Map();
 
           // 1. Masukkan Baseline SO Des 2025
           baseline.forEach(b => {
-              const key = `${b.unit.toUpperCase()}|${b.kode.toUpperCase()}|${b.motif.toUpperCase()}`;
+              const key = getItemKey(b.unit, b.kode, b.motif);
               if (!itemMap.has(key)) {
                   itemMap.set(key, {
-                      unit: b.unit,
+                      unit: isMultiLinkOn ? "Multi-Unit (Linked)" : b.unit,
                       kode: b.kode,
                       nama: b.nama,
                       kategori: b.kategori,
@@ -12967,73 +12973,53 @@
                       soData: b.soData,
                       hjj: priceMap.get(`${b.kode}__${b.motif}`) || priceMap.get(b.kode) || 0
                   });
+              } else if (isMultiLinkOn) {
+                  const existing = itemMap.get(key);
+                  existing.soFisik += b.soFisik;
+                  existing.soData += b.soData;
               }
           });
 
-          // 2. Tambahkan kode dari Buku OM 2026 (jika kode baru belum ada di SO, saldo awal = 0)
-          omList.forEach(om => {
-              const key = `${om.unit.toUpperCase()}|${om.kode.toUpperCase()}|${om.motif.toUpperCase()}`;
+          // 2. Tambahkan Kode Baru dari Sheet Detail_Transaksi (jika barang baru belum ada di SO, Saldo Awal = 0)
+          transList.forEach(t => {
+              const key = getItemKey(t.unit, t.kode, t.motif);
               if (!itemMap.has(key)) {
                   itemMap.set(key, {
-                      unit: om.unit,
-                      kode: om.kode,
-                      nama: om.nama,
-                      kategori: om.kategori,
-                      motif: om.motif,
-                      supplier: om.supplier,
+                      unit: isMultiLinkOn ? "Multi-Unit (Linked)" : t.unit,
+                      kode: t.kode,
+                      nama: t.nama,
+                      kategori: t.kategori,
+                      motif: t.motif,
+                      supplier: t.supplier,
                       soFisik: 0,
                       soData: 0,
-                      hjj: priceMap.get(`${om.kode}__${om.motif}`) || priceMap.get(om.kode) || 0
+                      hjj: priceMap.get(`${t.kode}__${t.motif}`) || priceMap.get(t.kode) || 0
                   });
               }
           });
 
-          // 3. Tambahkan kode dari Buku Pengiriman 2026
-          kirimList.forEach(k => {
-              const key = `${k.unit.toUpperCase()}|${k.kode.toUpperCase()}|${k.motif.toUpperCase()}`;
-              if (!itemMap.has(key)) {
-                  itemMap.set(key, {
-                      unit: k.unit,
-                      kode: k.kode,
-                      nama: k.namaBarang,
-                      kategori: k.kategori || '-',
-                      motif: k.motif || '-',
-                      supplier: k.supplier || '-',
-                      soFisik: 0,
-                      soData: 0,
-                      hjj: priceMap.get(`${k.kode}__${k.motif}`) || priceMap.get(k.kode) || 0
-                  });
-              }
-          });
-
-          // Kelompokkan Transaksi Per Bulan
+          // Kelompokkan Transaksi Per Bulan (01 s/d 12)
           const monthlyTrans = {};
           for (let m = 1; m <= 12; m++) {
               const mm = String(m).padStart(2, '0');
               monthlyTrans[mm] = new Map();
           }
 
-          omList.forEach(om => {
-              if (om.tanggal && om.tanggal.startsWith('2026-')) {
-                  const mm = om.tanggal.slice(5, 7);
-                  if (monthlyTrans[mm]) {
-                      const key = `${om.unit.toUpperCase()}|${om.kode.toUpperCase()}|${om.motif.toUpperCase()}`;
-                      if (!monthlyTrans[mm].has(key)) monthlyTrans[mm].set(key, { masuk: 0, retur: 0, keluar: 0 });
-                      const t = monthlyTrans[mm].get(key);
-                      t.masuk += om.qtyMasuk;
-                      t.retur += om.qtyRetur;
-                  }
-              }
-          });
+          const currentYear = document.getElementById('rp-year-select')?.value || '2026';
+          const yearPrefix = `${currentYear}-`;
 
-          kirimList.forEach(k => {
-              if (k.tglKirim && k.tglKirim.startsWith('2026-')) {
-                  const mm = k.tglKirim.slice(5, 7);
+          transList.forEach(t => {
+              if (t.tanggal && t.tanggal.startsWith(yearPrefix)) {
+                  const mm = t.tanggal.slice(5, 7);
                   if (monthlyTrans[mm]) {
-                      const key = `${k.unit.toUpperCase()}|${k.kode.toUpperCase()}|${k.motif.toUpperCase()}`;
-                      if (!monthlyTrans[mm].has(key)) monthlyTrans[mm].set(key, { masuk: 0, retur: 0, keluar: 0 });
-                      const t = monthlyTrans[mm].get(key);
-                      t.keluar += (parseFloat(k.qtyKirim) || 0);
+                      const key = getItemKey(t.unit, t.kode, t.motif);
+                      if (!monthlyTrans[mm].has(key)) {
+                          monthlyTrans[mm].set(key, { masuk: 0, retur: 0, keluar: 0 });
+                      }
+                      const m = monthlyTrans[mm].get(key);
+                      m.masuk += t.qtyMasuk;
+                      m.keluar += t.qtyKeluar;
+                      m.retur += t.qtyRetur;
                   }
               }
           });
@@ -13265,7 +13251,7 @@
                   ${cellRpAkhir}
                   
                   <td style="text-align:center;">
-                      <button class="btn-modern" style="padding:4px 8px; font-size:11px; background:#e0e5ff; color:#4318ff;" onclick="openRekapProduksiLedger('${item.kode}', '${item.motif}', '${item.nama}', '${item.supplier}', ${item.hjj})">
+                      <button class="btn-modern" style="padding:4px 8px; font-size:11px; background:#e0e5ff; color:#4318ff;" onclick="openRekapProduksiLedger('${item.kode}', '${item.motif}', '${item.nama.replace(/'/g, "\\'")}', '${item.supplier.replace(/'/g, "\\'")}', ${item.hjj || 0}, '${item.unit}')">
                           📖 Buku Besar
                       </button>
                   </td>
@@ -13429,136 +13415,177 @@
           renderRekapProduksiTable(tableStates.rekapProduksi.data, 1);
       }
 
-      // --- MODAL BUKU BESAR DETAIL (KOLOM SALDO AWAL TRANSPARAN & BEBAS MINUS) ---
-      async function openRekapProduksiLedger(kode, motif, nama, supplier, unitPrice) {
+      // --- MODAL BUKU BESAR DETAIL (KARTU STOK AKURAT DARI TRANSLIST) ---
+      async function openRekapProduksiLedger(kode, motif, nama, supplier, unitPrice, unit = '') {
           const modal = document.getElementById('modal-rp-ledger');
           if (!modal) return;
 
-          const cKode = String(kode).toUpperCase().trim();
-          const cMotif = String(motif).toUpperCase().trim();
+          const cKode = String(kode || '').toUpperCase().trim();
+          let cMotif = String(motif || '-').toUpperCase().trim();
+          if (cMotif === '') cMotif = '-';
+          
           const selectedMonth = window.currentRpMonth || '01';
+          const selectedYear = document.getElementById('rp-year-select')?.value || '2026';
 
-          // 1. Ambil Saldo Awal Sesuai Pilihan Bulan
-          const baseItem = (window.calculatedRekapProduksiCards || []).find(it => it.kode === cKode && it.motif === cMotif);
+          // 1. Ambil Saldo Awal Sesuai Periode Bulan & Unit
+          const baseItem = (window.calculatedRekapProduksiCards || []).find(it => {
+              const matchKode = it.kode.toUpperCase() === cKode;
+              const matchMotif = (it.motif.toUpperCase() === cMotif) || (cMotif === '-' && (!it.motif || it.motif === '-'));
+              const matchUnit = !unit || unit.includes("Multi-Unit") || it.unit.toUpperCase() === unit.toUpperCase();
+              return matchKode && matchMotif && matchUnit;
+          }) || (window.calculatedRekapProduksiCards || []).find(it => it.kode.toUpperCase() === cKode);
+
           let initialBalance = 0;
           if (baseItem && baseItem.months && baseItem.months[selectedMonth]) {
               initialBalance = parseFloat(baseItem.months[selectedMonth].qAwal) || 0;
           }
 
           // Header Box Informasi
-          document.getElementById('rp-ledger-nama').textContent = nama;
-          document.getElementById('rp-ledger-kode').textContent = `${kode} - ${motif}`;
-          document.getElementById('rp-ledger-sup').textContent = supplier;
-          document.getElementById('rp-ledger-saldo-awal').textContent = `${initialBalance.toLocaleString('id-ID')} Pcs`;
+          document.getElementById('rp-ledger-nama').textContent = nama || (baseItem ? baseItem.nama : '-');
+          document.getElementById('rp-ledger-kode').textContent = `${cKode} ${cMotif !== '-' ? '(' + cMotif + ')' : ''}`;
+          document.getElementById('rp-ledger-sup').textContent = supplier || (baseItem ? baseItem.supplier : '-');
+          document.getElementById('rp-ledger-saldo-awal').textContent = `${Number(initialBalance).toLocaleString('id-ID')} Pcs`;
 
           const tbody = document.getElementById('tbody-rp-ledger-detail');
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#4318ff; font-weight:700;">Menyusun alur mutasi...</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:20px; color:#4318ff; font-weight:700;">Menyusun alur mutasi kartu stok...</td></tr>';
           modal.style.display = 'flex';
 
+          // Ambil Sumber Transaksi Riil dari transList
+          const transList = window.rekapMutasi2026RawData?.transList || [];
           const ledgerEvents = [];
 
-          // Transaksi Masuk & Retur dari Buku OM (Hanya Ambil Transaksi yang Sesuai Periode Tahun 2026)
-          const rawOM = (window.rekapMutasi2026RawData?.omList || []).filter(om => {
-              if (om.kode !== cKode) return false;
-              if (cMotif !== '-' && om.motif !== cMotif) return false;
-              if (!om.tanggal || om.tanggal < '2026-01-01') return false; // Buang data 2025 agar tidak minus!
-              if (selectedMonth !== 'all' && !om.tanggal.startsWith(`2026-${selectedMonth}`)) return false;
-              return true;
-          });
+          // Prefix filter tanggal: apakah 1 tahun penuh atau bulan tertentu
+          const dateFilterPrefix = (selectedMonth === 'all') ? `${selectedYear}-` : `${selectedYear}-${selectedMonth}`;
 
-          rawOM.forEach(om => {
-              if (om.qtyMasuk > 0) {
+          transList.forEach(t => {
+              const tKode = String(t.kode || '').toUpperCase().trim();
+              let tMotif = String(t.motif || '-').toUpperCase().trim();
+              if (tMotif === '') tMotif = '-';
+
+              if (tKode !== cKode) return;
+              if (cMotif !== '-' && tMotif !== '-' && tMotif !== cMotif) return;
+
+              // Filter Tanggal
+              const tglStr = String(t.tanggal || '').trim();
+              if (!tglStr.startsWith(dateFilterPrefix)) return;
+
+              // Filter Unit (jika bukan mode link multi-unit)
+              if (unit && !unit.includes("Multi-Unit") && t.unit) {
+                  const cleanU1 = unit.toLowerCase().replace(/^cv\s*/i, '');
+                  const cleanU2 = String(t.unit).toLowerCase().replace(/^cv\s*/i, '');
+                  if (!cleanU1.includes(cleanU2) && !cleanU2.includes(cleanU1)) return;
+              }
+
+              // Event Masuk (Barang Masuk / Pembelian / Makloon Masuk)
+              if (t.qtyMasuk > 0) {
                   ledgerEvents.push({
-                      tgl: om.tanggal,
-                      docId: om.noOm || '-',
+                      tgl: tglStr,
+                      docId: t.noOm || t.noSjMasuk || '-',
                       tipe: 'Masuk',
-                      masuk: om.qtyMasuk,
+                      masuk: parseFloat(t.qtyMasuk) || 0,
                       retur: 0,
                       keluar: 0,
                       badgeBg: '#f0fdf4',
                       badgeCol: '#0284c7'
                   });
               }
-              if (om.qtyRetur > 0) {
+
+              // Event Retur
+              if (t.qtyRetur > 0) {
                   ledgerEvents.push({
-                      tgl: om.tanggal,
-                      docId: om.noOm || '-',
+                      tgl: tglStr,
+                      docId: t.noOm || t.noSjMasuk || '-',
                       tipe: 'Retur',
                       masuk: 0,
-                      retur: om.qtyRetur,
+                      retur: parseFloat(t.qtyRetur) || 0,
                       keluar: 0,
                       badgeBg: '#fef2f2',
                       badgeCol: '#b91c1c'
                   });
               }
-          });
 
-          // Transaksi Keluar dari Buku Pengiriman (Hanya Ambil Transaksi yang Sesuai Periode Tahun 2026)
-          const rawKirim = (window.rekapMutasi2026RawData?.kirimList || []).filter(k => {
-              if (String(k.kode).toUpperCase().trim() !== cKode) return false;
-              if (cMotif !== '-' && String(k.motif).toUpperCase().trim() !== cMotif) return false;
-              if (!k.tglKirim || k.tglKirim < '2026-01-01') return false; // Buang data 2025 agar tidak minus!
-              if (selectedMonth !== 'all' && !k.tglKirim.startsWith(`2026-${selectedMonth}`)) return false;
-              return true;
-          });
-
-          rawKirim.forEach(k => {
-              const qKirim = parseFloat(k.qtyKirim) || 0;
-              if (qKirim > 0) {
+              // Event Keluar (Surat Jalan Pengiriman / DO)
+              if (t.qtyKeluar > 0) {
                   ledgerEvents.push({
-                      tgl: k.tglKirim,
-                      docId: k.noSj || '-',
+                      tgl: tglStr,
+                      docId: t.noSjKeluar || t.noOm || '-',
                       tipe: 'Keluar',
                       masuk: 0,
                       retur: 0,
-                      keluar: qKirim,
+                      keluar: parseFloat(t.qtyKeluar) || 0,
                       badgeBg: '#fff7ed',
                       badgeCol: '#ea580c'
                   });
               }
           });
 
-          // Urutkan transaksi secara kronologis tanggal
+          // Urutkan transaksi secara kronologis tanggal (dari tgl lama ke baru)
           ledgerEvents.sort((a, b) => String(a.tgl).localeCompare(String(b.tgl)));
 
           tbody.innerHTML = '';
           let runningSaldo = initialBalance;
 
           // BARIS 1: SALDO AWAL PERIODE
-          const tglAwalLabel = selectedMonth === 'all' ? '2025-12-31' : `2026-${selectedMonth}-01`;
+          const tglAwalLabel = selectedMonth === 'all' ? `${parseInt(selectedYear)-1}-12-31` : `${selectedYear}-${selectedMonth}-01`;
           const trAwal = document.createElement('tr');
           trAwal.style.background = '#f8fafc';
           trAwal.style.borderBottom = '2px solid #cbd5e1';
           trAwal.innerHTML = `
               <td style="text-align:center; font-weight:700; color:#64748b;">${tglAwalLabel}</td>
-              <td><span style="background:#e0e5ff; color:#4318ff; padding:2px 8px; border-radius:2px; font-size:11px; font-weight:800;">Saldo Awal</span></td>
-              <td style="font-weight:700; color:#64748b;">SALDO-AWAL</td>
-              <td style="text-align:right; font-weight:800; color:#4318ff; background:#f1f5f9;">${runningSaldo.toLocaleString('id-ID')}</td>
+              <td style="text-align:center;"><span style="background:#e0e5ff; color:#4318ff; padding:2px 8px; border-radius:2px; font-size:11px; font-weight:800;">Saldo Awal</span></td>
+              <td style="font-weight:700; color:#64748b; text-align:center;">SALDO-AWAL</td>
+              <td style="text-align:right; font-weight:800; color:#4318ff; background:#f1f5f9;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
               <td style="text-align:right; color:#8f9bba;">-</td>
               <td style="text-align:right; color:#8f9bba;">-</td>
               <td style="text-align:right; color:#8f9bba;">-</td>
-              <td style="text-align:right; font-weight:800; color:#05cd99; background:#f0fdfa;">${runningSaldo.toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:#05cd99; background:#f0fdfa;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
           `;
           tbody.appendChild(trAwal);
 
-          // BARIS PERGERAKAN MUTASI
-          ledgerEvents.forEach(ev => {
-              const saldoSebelumnya = runningSaldo;
-              runningSaldo = saldoSebelumnya + (ev.masuk || 0) - (ev.retur || 0) - (ev.keluar || 0);
+          let totMasuk = 0, totRetur = 0, totKeluar = 0;
 
-              const tr = document.createElement('tr');
-              tr.innerHTML = `
-                  <td style="text-align:center; font-size:11.5px;">${ev.tgl}</td>
-                  <td><span style="background:${ev.badgeBg}; color:${ev.badgeCol}; padding:2px 8px; border-radius:2px; font-size:11px; font-weight:700;">${ev.tipe}</span></td>
-                  <td style="font-weight:700; color:#4318ff;">${ev.docId}</td>
-                  <td style="text-align:right; font-weight:700; color:#4318ff; background:#f8fafc;">${saldoSebelumnya.toLocaleString('id-ID')}</td>
-                  <td style="text-align:right; font-weight:700; color:#0284c7;">${ev.masuk > 0 ? ev.masuk.toLocaleString('id-ID') : '-'}</td>
-                  <td style="text-align:right; font-weight:700; color:#b91c1c;">${ev.retur > 0 ? ev.retur.toLocaleString('id-ID') : '-'}</td>
-                  <td style="text-align:right; font-weight:700; color:#ea580c;">${ev.keluar > 0 ? ev.keluar.toLocaleString('id-ID') : '-'}</td>
-                  <td style="text-align:right; font-weight:800; color:${runningSaldo < 0 ? '#ee5d50' : '#05cd99'}; background:#f0fdfa;">${runningSaldo.toLocaleString('id-ID')}</td>
-              `;
-              tbody.appendChild(tr);
-          });
+          // BARIS PERGERAKAN MUTASI KRONOLOGIS
+          if (ledgerEvents.length === 0) {
+              const trEmpty = document.createElement('tr');
+              trEmpty.innerHTML = `<td colspan="8" style="text-align:center; padding:18px; color:#8f9bba; font-style:italic;">Tidak ada mutasi transaksi pada periode bulan ini. Saldo tetap.</td>`;
+              tbody.appendChild(trEmpty);
+          } else {
+              ledgerEvents.forEach(ev => {
+                  const saldoSebelumnya = runningSaldo;
+                  runningSaldo = saldoSebelumnya + (ev.masuk || 0) - (ev.retur || 0) - (ev.keluar || 0);
+
+                  totMasuk += (ev.masuk || 0);
+                  totRetur += (ev.retur || 0);
+                  totKeluar += (ev.keluar || 0);
+
+                  const tr = document.createElement('tr');
+                  tr.innerHTML = `
+                      <td style="text-align:center; font-size:11.5px; font-weight:600;">${ev.tgl}</td>
+                      <td style="text-align:center;"><span style="background:${ev.badgeBg}; color:${ev.badgeCol}; padding:2px 8px; border-radius:2px; font-size:11px; font-weight:700;">${ev.tipe}</span></td>
+                      <td style="font-weight:700; color:#4318ff; font-size:12px;">${ev.docId}</td>
+                      <td style="text-align:right; font-weight:700; color:#4318ff; background:#f8fafc;">${Number(saldoSebelumnya).toLocaleString('id-ID')}</td>
+                      <td style="text-align:right; font-weight:700; color:#0284c7;">${ev.masuk > 0 ? Number(ev.masuk).toLocaleString('id-ID') : '-'}</td>
+                      <td style="text-align:right; font-weight:700; color:#b91c1c;">${ev.retur > 0 ? Number(ev.retur).toLocaleString('id-ID') : '-'}</td>
+                      <td style="text-align:right; font-weight:700; color:#ea580c;">${ev.keluar > 0 ? Number(ev.keluar).toLocaleString('id-ID') : '-'}</td>
+                      <td style="text-align:right; font-weight:800; color:${runningSaldo < 0 ? '#ee5d50' : '#05cd99'}; background:#f0fdfa;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
+                  `;
+                  tbody.appendChild(tr);
+              });
+          }
+
+          // BARIS AKUMULASI TOTAL DI BAWAH BUKU BESAR
+          const trTotal = document.createElement('tr');
+          trTotal.style.background = '#f1f5f9';
+          trTotal.style.borderTop = '2px solid #0f172a';
+          trTotal.innerHTML = `
+              <td colspan="3" style="text-align:right; font-weight:800; color:#0f172a; padding:8px 10px;">TOTAL PERIODE :</td>
+              <td style="text-align:right; font-weight:800; color:#4318ff; padding:8px 10px;">${Number(initialBalance).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:#0284c7; padding:8px 10px;">${Number(totMasuk).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:#b91c1c; padding:8px 10px;">${Number(totRetur).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:#ea580c; padding:8px 10px;">${Number(totKeluar).toLocaleString('id-ID')}</td>
+              <td style="text-align:right; font-weight:800; color:${runningSaldo < 0 ? '#ee5d50' : '#05cd99'}; background:#e2e8f0; padding:8px 10px;">${Number(runningSaldo).toLocaleString('id-ID')}</td>
+          `;
+          tbody.appendChild(trTotal);
       }
 
       // EXPORT EXCEL MUTASI REKAP PRODUKSI
