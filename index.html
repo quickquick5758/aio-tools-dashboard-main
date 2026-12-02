@@ -6789,79 +6789,6 @@
             renderScheduleTodayTable(finalFiltered);
         }
 
-            filtered.forEach(it => {
-                const cleanNoOm = String(it.noOm || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-                const cleanKode = String(it.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-                const cleanMotif = String(it.motif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-
-                let totalDoTerkirim = 0;
-                let sjList = [];
-
-                // Cari kiriman DO yang cocok No OM, Kode Barang, dan Tanggal Schedule
-                pengirimanList.forEach(d => {
-                    const dOm = String(d.noOm || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-                    const dKode = String(d.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-                    const dMotif = String(d.motif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-
-                    const matchOm = (dOm === cleanNoOm);
-                    const matchKode = (dKode === cleanKode);
-                    const matchMotif = (!cleanMotif || cleanMotif === '-' || !dMotif || dMotif === '-' || dMotif === cleanMotif);
-                    
-                    // Cocokkan pengiriman DO pada tanggal schedule tersebut
-                    const matchDate = (d.tglKirim === it.tanggal);
-
-                    if (matchOm && matchKode && matchMotif && matchDate) {
-                        const qKirim = parseFloat(d.qtyKirim) || 0;
-                        totalDoTerkirim += qKirim;
-                        if (d.noSj && !sjList.includes(d.noSj)) {
-                            sjList.push(d.noSj);
-                        }
-                    }
-                });
-
-                // Update Realisasi dari DO jika ada kiriman pada tanggal tersebut
-                if (totalDoTerkirim > 0) {
-                    it.realisasiPrd = totalDoTerkirim;
-                    it.sjList = sjList; // Simpan daftar No SJ (misal: SJ-001, SJ-002)
-                } else {
-                    it.sjList = [];
-                }
-
-                it.sisa = Math.max(0, it.targetAkhir - it.realisasiPrd);
-                if (it.sisa === 0 && it.targetAkhir > 0) {
-                    it.status = "Selesai";
-                } else if (it.realisasiPrd > 0) {
-                    it.status = "In Progress";
-                }
-
-                const isDebt = it.tipeTarget.toLowerCase().includes('hutang') || (dateStr !== '' && it.tanggal < dateStr && it.sisa > 0);
-                if (isDebt) {
-                    hutangPcs += it.sisa;
-                } else {
-                    targetBaruPcs += it.targetAkhir;
-                }
-                realPcs += it.realisasiPrd;
-                sisaPcs += it.sisa;
-                operanPcs += it.operanKeluar;
-            });
-
-            // Sembunyikan banner auto-do karena auto generate telah dimatikan
-            const bannerAuto = document.getElementById('banner-auto-do-info');
-            if (bannerAuto) bannerAuto.style.display = 'none';
-
-            document.getElementById('stat-sch-target-baru').innerHTML = `${Number(targetBaruPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
-            document.getElementById('stat-sch-hutang').innerHTML = `${Number(hutangPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
-            document.getElementById('stat-sch-realisasi').innerHTML = `${Number(realPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
-            document.getElementById('stat-sch-sisa').innerHTML = `${Number(sisaPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
-            
-            const totalTargetGabungan = targetBaruPcs + hutangPcs;
-            const pct = totalTargetGabungan > 0 ? Math.min(100, Math.round((realPcs / totalTargetGabungan) * 100)) : 0;
-            document.getElementById('stat-sch-pct').textContent = `${pct}% Tercapai`;
-            document.getElementById('stat-sch-operan-info').textContent = `Termasuk ${operanPcs.toLocaleString('id-ID')} pcs operan`;
-
-            renderScheduleTodayTable(filtered);
-        }
-
         function renderScheduleTodayTable(data) {
             const tbody = document.getElementById('tbody-schedule-today');
             if (!tbody) return;
@@ -6877,7 +6804,7 @@
 
             data.forEach(row => {
                 const tr = document.createElement('tr');
-                const isUrgent = row.tipeTarget.includes('Urgent');
+                const isUrgent = row.tipeTarget && row.tipeTarget.includes('Urgent');
                 const isHold = row.status === 'Hold';
 
                 // Highlight Baris
@@ -6893,16 +6820,16 @@
                 let badgeTipe = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#e0e5ff; color:#4318ff;">✨ Target Baru</span>`;
                 if (isUrgent) {
                     badgeTipe = `<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fef3c7; color:#b45309; border:1px solid #fde68a;">⚡ Urgent Luar Sch</span>`;
-                } else if (row.tipeTarget.includes('Hutang')) {
+                } else if (row.tipeTarget && row.tipeTarget.includes('Hutang')) {
                     badgeTipe = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fee2e2; color:#b91c1c;">⏳ Hutang Kemarin</span>`;
-                } else if (row.tipeTarget.includes('Operan')) {
+                } else if (row.tipeTarget && row.tipeTarget.includes('Operan')) {
                     badgeTipe = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fef3c7; color:#b45309;">⇄ Limpahan</span>`;
                 }
 
                 // Badge Status
                 let statusBg = '#f1f5f9', statusColor = '#64748b';
                 if (isHold) { statusBg = '#fee2e2'; statusColor = '#b91c1c'; }
-                else if (row.status.includes('Selesai')) { statusBg = '#ebfcf6'; statusColor = '#05cd99'; }
+                else if (row.status && row.status.includes('Selesai')) { statusBg = '#ebfcf6'; statusColor = '#05cd99'; }
                 else if (row.status === 'In Progress') { statusBg = '#fef3c7'; statusColor = '#d97706'; }
                 else if (row.status === 'Open') { statusBg = '#e0e5ff'; statusColor = '#4318ff'; }
 
@@ -6947,15 +6874,15 @@
                     <td>${gabunganNamaMotif}</td>
                     <td style="font-size:11.5px; color:#475569;">${row.supplier || '-'}</td>
                     
-                    <td style="text-align:right; font-weight:800; background:#f8fafc; color:#1e1b4b;">${row.targetAkhir.toLocaleString('id-ID')}</td>
+                    <td style="text-align:right; font-weight:800; background:#f8fafc; color:#1e1b4b;">${(row.targetAkhir || 0).toLocaleString('id-ID')}</td>
                     <td style="text-align:right; font-weight:700; color:#05cd99;">
-                        ${row.realisasiPrd.toLocaleString('id-ID')}
+                        ${(row.realisasiPrd || 0).toLocaleString('id-ID')}
                         ${row.sjList && row.sjList.length > 0 ? `<div style="font-size:9.5px; color:#4318ff; font-weight:700; margin-top:2px;">${row.sjList.join(', ')}</div>` : ''}
                     </td>
-                    <td style="text-align:right; font-weight:800; color:${row.sisa > 0 ? '#ee5d50' : '#05cd99'};">${row.sisa.toLocaleString('id-ID')}</td>
+                    <td style="text-align:right; font-weight:800; color:${row.sisa > 0 ? '#ee5d50' : '#05cd99'};">${(row.sisa || 0).toLocaleString('id-ID')}</td>
                     <td style="text-align:center;">${pctHtml}</td>
                     <td style="text-align:center;">
-                        <span style="padding:3px 8px; border-radius:2px; font-size:10.5px; font-weight:700; background:${statusBg}; color:${statusColor};">${row.status}</span>
+                        <span style="padding:3px 8px; border-radius:2px; font-size:10.5px; font-weight:700; background:${statusBg}; color:${statusColor};">${row.status || 'Open'}</span>
                     </td>
                     <td style="text-align:center;">${actionBtnsHtml}</td>
                 `;
@@ -6988,80 +6915,6 @@
                 } catch (e) {
                     showDialog("Koneksi gagal: " + e.message, "warning");
                 }
-            });
-        }
-
-            if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada data schedule yang cocok.</td></tr>';
-                return;
-            }
-
-            data.forEach(row => {
-                const tr = document.createElement('tr');
-                const isDebt = row.tipeTarget.toLowerCase().includes('hutang') || (dateStr !== '' && row.tanggal < dateStr && row.sisa > 0);
-
-                // Highlight khusus untuk baris Hutang Target (Aksen merah di sisi kiri)
-                if (isDebt) {
-                    tr.style.backgroundColor = '#fffbfb';
-                    tr.style.borderLeft = '3.5px solid #ee5d50';
-                }
-
-                let badgeOperan = '-';
-                if (row.operanKeluar > 0) {
-                    badgeOperan = `<span style="color:#ee5d50; font-weight:700;">-${row.operanKeluar}</span>`;
-                } else if (row.operanMasuk > 0) {
-                    badgeOperan = `<span style="color:#05cd99; font-weight:700;">+${row.operanMasuk}</span>`;
-                }
-
-                // Badge Tipe Target
-                let badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#e0e5ff; color:#4318ff; border:1px solid #c7d2fe;">✨ New Target</span>`;
-                if (isDebt) {
-                    badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5;" title="Schedule tgl ${row.tanggal}">⏳ Hutang (${row.tanggal.slice(5)})</span>`;
-                } else if (row.tipeTarget.toLowerCase().includes('operan') || row.tipeTarget.toLowerCase().includes('limpahan')) {
-                    badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fef3c7; color:#b45309; border:1px solid #fde68a;">⇄ Limpahan</span>`;
-                } else if (row.tipeTarget.toLowerCase().includes('auto do')) {
-                    badgeTipeTarget = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#dcfce7; color:#15803d; border:1px solid #86efac;">⚡ Auto DO</span>`;
-                }
-
-                let statusBadgeBg = '#f1f5f9', statusColor = '#64748b';
-                if (row.status.includes('Selesai')) { statusBadgeBg = '#ebfcf6'; statusColor = '#05cd99'; }
-                else if (row.status.includes('Dioper') || row.status.includes('Operan')) { statusBadgeBg = '#fef3c7'; statusColor = '#b45309'; }
-                else if (row.status.includes('In Progress')) { statusBadgeBg = '#fef3c7'; statusColor = '#d97706'; }
-                else if (row.status === 'Open') { statusBadgeBg = '#e0e5ff'; statusColor = '#4318ff'; }
-
-                let btnActionHtml = '<span style="color:#cbd5e1;">-</span>';
-                if (isStaffOrHigher && row.sisa > 0) {
-                    btnActionHtml = `
-                        <button class="btn-modern" style="padding: 4px 8px; font-size: 11px; background: #fff; color: #d97706; border: 1px solid #fde68a;" onclick="openHandoverModal(${row.rowIdx}, '${row.karu || 'All Karu'}', '${row.shift || 'Semua Shift'}', '${row.kode} - ${row.namaBarang}', ${row.sisa})">
-                            ⇄ Oper Beban
-                        </button>
-                    `;
-                }
-
-                // TEPAT 13 KOLOM SESUAI THEAD:
-                // 1.Unit, 2.Tipe Target, 3.No OM, 4.Kode, 5.Nama Barang, 6.Motif, 7.Target Awal, 8.Operan, 9.Target Akhir, 10.Realisasi, 11.Sisa, 12.Status, 13.Aksi
-                tr.innerHTML = `
-                    <td>${row.unit}</td>
-                    <td style="text-align:center;">${badgeTipeTarget}</td>
-                    <td style="font-weight:700; color:#4318ff;">${row.noOm}</td>
-                    <td style="font-weight:700;">${row.kode}</td>
-                    <td>${row.namaBarang}</td>
-                    <td>${row.motif || '-'}</td>
-                    <td style="text-align:right;">${row.targetAwal.toLocaleString('id-ID')}</td>
-                    <td style="text-align:right;">${badgeOperan}</td>
-                    <td style="text-align:right; font-weight:800; background:#f8fafc; color:#2b3674;">${row.targetAkhir.toLocaleString('id-ID')}</td>
-                    <td style="text-align:right; font-weight:700; color:#05cd99;">
-                        ${row.realisasiPrd.toLocaleString('id-ID')}
-                        ${row.sjList && row.sjList.length > 0 ? `<div style="font-size:10px; color:#4318ff; font-weight:700; line-height:1.2; margin-top:2px;" title="No. SJ DO: ${row.sjList.join(', ')}">${row.sjList.join(', ')}</div>` : ''}
-                    </td>
-                    <td style="text-align:right; font-weight:800; color:${row.sisa > 0 ? '#ee5d50' : '#05cd99'};">${row.sisa.toLocaleString('id-ID')}</td>
-                    <td style="text-align:center;">
-                        <span style="padding:3px 8px; border-radius:2px; font-size:11px; font-weight:700; background:${statusBadgeBg}; color:${statusColor};" title="${row.catatan}">${row.status}</span>
-                    </td>
-                    <td style="text-align:center;">${btnActionHtml}</td>
-                `;
-
-                tbody.appendChild(tr);
             });
         }
 
