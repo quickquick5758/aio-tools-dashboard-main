@@ -619,29 +619,111 @@
             body { overflow-x: hidden; } 
             .main-wrapper { min-width: 100vw; width: 100%; }
             
-            /* Sesuaikan grid header form menjadi 2 kolom di mobile */
-            .input-wrapper > div[style*="grid-template-columns: repeat(4, 1fr)"] {
+            /* ======================================================= */
+            /* RERAPIHAN TATA LETAK INPUT PRODUKSI DI HP (PRD, BS, BBK)*/
+            /* ======================================================= */
+            
+            /* 1. Header Parameter Form: Rapi 2 Kolom di Layar HP */
+            .input-wrapper {
+                padding: 16px 14px !important;
+            }
+            .input-wrapper > div[style*="grid-template-columns: repeat(4, 1fr)"],
+            .input-wrapper > div[style*="grid-template-columns: repeat(3, 1fr)"] {
                 grid-template-columns: repeat(2, 1fr) !important;
-                gap: 12px !important;
+                gap: 10px !important;
             }
 
-            /* Area penampung form dinamis agar bisa di-scroll ke samping di HP */
+            /* 2. Standarisasi Input & Select Pas Ukuran Jari (Touch-Friendly) */
+            .input-wrapper .form-control,
+            .input-wrapper select.form-control {
+                height: 42px !important;
+                font-size: 13.5px !important;
+                padding: 6px 10px !important;
+                border-radius: 4px !important;
+            }
+            .input-wrapper .form-group label {
+                font-size: 11px !important;
+                margin-bottom: 4px !important;
+            }
+
+            /* 3. Kotak Pemilihan Karu & Operator di HP */
+            #operator-container {
+                max-height: 150px;
+                overflow-y: auto;
+                gap: 6px !important;
+            }
+            .operator-tile {
+                padding: 6px 10px !important;
+                font-size: 12px !important;
+                border-radius: 4px !important;
+            }
+            #wrapper-filter-op-input input {
+                width: 140px !important;
+                height: 34px !important;
+            }
+
+            /* 4. Area Baris Dinamis: Scroll Horizontal Halus & Anti Gepeng */
             .scrollable-form-container {
-                overflow-x: auto;
-                padding-bottom: 15px;
-                -webkit-overflow-scrolling: touch;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                padding-bottom: 16px !important;
+                position: relative;
             }
-            
-            /* Header tabel baris dinamis diberi lebar minimum agar tidak gepeng */
-            .scrollable-form-container > div:first-child {
-                min-width: 700px;
+            .scrollable-form-container > div:first-child,
+            .barang-row-item,
+            .bs-row-item,
+            .bbk-row-item {
+                min-width: 680px !important;
+                margin-bottom: 8px !important;
             }
-            
-            /* Baris input dinamis dipertahankan memanjang ke samping */
-            .barang-row-item, .bs-row-item {
-                min-width: 700px;
-                margin-bottom: 10px;
+
+            /* Tombol Hapus Baris yang Mudah Disentuh */
+            .barang-row-item button,
+            .bs-row-item button,
+            .bbk-row-item button {
+                height: 42px !important;
+                min-width: 38px !important;
+                border-radius: 4px !important;
             }
+
+            /* 5. Dropdown Sugesti Pencarian Barang di HP (Tampil Timbul & Jelas) */
+            .barang-suggestions,
+            .bs-barang-suggestions,
+            .bbk-barang-suggestions {
+                max-height: 240px !important;
+                width: 100% !important;
+                position: absolute !important;
+                z-index: 99999 !important;
+                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22) !important;
+                border-radius: 4px !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .suggestion-item,
+            .bs-suggestion-item {
+                padding: 11px 12px !important;
+                font-size: 13px !important;
+            }
+
+            /* 6. Tombol Aksi Bawah: Melebar Penuh & Nyaman Ditekan Jempol */
+            .button-center {
+                display: flex !important;
+                flex-direction: row !important;
+                width: 100% !important;
+                gap: 10px !important;
+                margin-top: 24px !important;
+                margin-bottom: 40px !important;
+            }
+            .button-center .btn-modern {
+                flex: 1 !important;
+                height: 44px !important;
+                font-size: 14px !important;
+                font-weight: 700 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 4px !important;
+            }
+
 
             /* --- PERBAIKAN MODAL BUKA DOKUMEN RESPONSIVE DI HP --- */
             #view-document-open {
@@ -1560,35 +1642,57 @@
                     </div>
                 </div>
 
-                <!-- CONTROLS & FILTER BAR DENGAN AKSES CEPAT -->
+                <!-- CONTROLS & FILTER BAR STRICT DATE, TIPE & STATUS -->
                 <div class="card card-living-glossy" style="padding: 16px; margin-bottom: 20px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex: 1;">
-                            <select id="filter-sch-unit" class="search-input" style="width: 140px;" onchange="filterScheduleTable()">
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1;">
+                            <select id="filter-sch-unit" class="search-input" style="width: 130px;" onchange="filterScheduleTable()">
                                 <option value="">Semua Unit</option>
                                 <option value="CV JHB 1">CV JHB 1</option>
                                 <option value="CV JHB 2">CV JHB 2</option>
                                 <option value="CV JHB 5">CV JHB 5</option>
                             </select>
+                            
+                            <!-- Strict Exact Date Filter -->
                             <div style="display: flex; align-items: center; gap: 6px; background: #fff; padding: 2px 10px; border: 1px solid #e0e5f2; border-radius: 2px;">
-                                <span style="font-size: 11px; font-weight: 700; color: #8f9bba;">Tgl Schedule:</span>
+                                <span style="font-size: 11px; font-weight: 700; color: #4318ff;">📅 Tgl Schedule:</span>
                                 <input type="date" id="filter-sch-date" class="search-input" style="width: 130px; border:none; padding:4px;" onchange="filterScheduleTable()">
                             </div>
-                            <input type="text" id="filter-sch-search" class="search-input" placeholder="Cari No OM / Kode / Nama Barang..." style="flex: 1; min-width: 180px;" oninput="filterScheduleTable()">
+
+                            <!-- Filter Tipe Schedule -->
+                            <select id="filter-sch-type" class="search-input" style="width: 155px;" onchange="filterScheduleTable()">
+                                <option value="">Semua Tipe Target</option>
+                                <option value="Target Baru">✨ Target Baru</option>
+                                <option value="Hutang">⏳ Hutang Kemarin</option>
+                                <option value="Operan">⇄ Operan/Limpahan</option>
+                                <option value="Urgent">⚡ Urgent Luar Schedule</option>
+                                <option value="Hold">⏸️ Schedule di-Hold</option>
+                            </select>
+
+                            <!-- Filter Status -->
+                            <select id="filter-sch-status" class="search-input" style="width: 135px;" onchange="filterScheduleTable()">
+                                <option value="">Semua Status</option>
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Selesai">Selesai</option>
+                                <option value="Hold">Hold</option>
+                            </select>
+
+                            <input type="text" id="filter-sch-search" class="search-input" placeholder="Cari No OM / Kode / SJ..." style="flex: 1; min-width: 160px;" oninput="filterScheduleTable()">
                         </div>
 
-                        <!-- TOMBOL AKSI UTAMA (MEMBUKA FULL PAGE) -->
+                        <!-- TOMBOL AKSI UTAMA STAFF -->
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <button class="btn-modern" style="background:#4318ff; color:#fff; display:flex; align-items:center; gap:6px; font-weight:700;" onclick="switchView('buat-schedule')">
+                            <button id="btn-sch-create-full" class="btn-modern" style="background:#4318ff; color:#fff; display:flex; align-items:center; gap:6px; font-weight:700;" onclick="switchView('buat-schedule')">
                                 <svg style="width:16px; height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-                                + Buat Schedule Harian (Full Page)
+                                + Buat Schedule (Centang OM)
                             </button>
-                            <button class="btn-modern" style="background:#10b981; color:#fff; display:flex; align-items:center; gap:6px;" onclick="triggerImportScheduleExcel()">
+                            <button id="btn-sch-import-excel" class="btn-modern" style="background:#10b981; color:#fff; display:flex; align-items:center; gap:6px;" onclick="triggerImportScheduleExcel()">
                                 <svg style="width:15px; height:15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                                 Import Schedule (Excel)
                             </button>
-                            <button class="btn-modern" style="background:#d97706; color:#fff; display:flex; align-items:center; gap:6px;" onclick="openOperanSoreModal()" title="Oper sisa schedule yang belum tuntas ke schedule besok">
-                                ⏳ Evaluasi Operan Sore
+                            <button id="btn-sch-oper-sore" class="btn-modern" style="background:#d97706; color:#fff; display:flex; align-items:center; gap:6px;" onclick="openOperanSoreModal()" title="Oper sisa schedule sore ke besok">
+                                ⏳ Oper Sisa Sore
                             </button>
                             <button class="btn-modern" style="background:#f4f7fe; color:#4318ff; border: 1px solid #4318ff;" onclick="loadScheduleProduksiData()">
                                 Refresh
@@ -1597,12 +1701,7 @@
                     </div>
                 </div>
 
-                <!-- BANNER NOTIFIKASI JIKA TERJADI AUTO-SCHEDULE DARI DO KARENA STAF TIDAK INPUT -->
-                <div id="banner-auto-do-info" style="display:none; margin-bottom:14px; background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #3b82f6; border-radius:4px; padding:10px 14px; font-size:12.5px; color:#1e40af;">
-                    <span style="font-weight:800;">⚡ Informasi Schedule Otomatis:</span> Pada tanggal terpilih, staf tidak menginput schedule kerja. Sistem secara otomatis menyusun schedule berdasarkan <b>Surat Jalan (DO)</b> pengiriman barang di hari yang sama agar realisasi tetap balance.
-                </div>
-
-                <!-- TABEL SCHEDULE DENGAN GLOSSY BACKDROP DI BELAKANGNYA -->
+                <!-- TABEL SCHEDULE RESMI DENGAN PERSENTASE CAPAI & DETEKSI URGENT -->
                 <div class="table-glow-container">
                     <div class="table-glow-backdrop"></div>
                     <div class="table-container">
@@ -1610,27 +1709,26 @@
                             <thead>
                                 <tr class="header-group">
                                     <th colspan="6">Identitas Order Makloon & Barang</th>
-                                    <th colspan="5">Target Schedule Harian (Semua Shift)</th>
-                                    <th colspan="2">Status & Evaluasi Sore</th>
+                                    <th colspan="5">Target Schedule vs Realisasi DO Pengiriman</th>
+                                    <th colspan="2">Pencapaian & Aksi</th>
                                 </tr>
                                 <tr>
                                     <th style="width:75px;">Unit</th>
-                                    <th style="width:115px; text-align: center;">Tipe Target</th>
-                                    <th style="width:145px;">No OM</th>
-                                    <th style="width:105px;">Kode Barang</th>
-                                    <th>Nama Barang</th>
-                                    <th style="width:90px;">Motif</th>
-                                    <th style="width:85px; text-align: right;">Target Awal</th>
-                                    <th style="width:70px; text-align: right; color:#d97706;">Operan</th>
-                                    <th style="width:95px; text-align: right; font-weight:800; background:#f8fafc;">Target Akhir</th>
-                                    <th style="width:85px; text-align: right; color:#05cd99;">Realisasi</th>
-                                    <th style="width:80px; text-align: right; color:#ee5d50;">Sisa</th>
+                                    <th style="width:125px; text-align: center;">Tipe Target</th>
+                                    <th style="width:140px;">No OM</th>
+                                    <th style="width:105px;">Kode</th>
+                                    <th>Nama Barang & Motif</th>
+                                    <th style="width:120px;">Pelanggan</th>
+                                    <th style="width:90px; text-align: right; font-weight:800; background:#f8fafc;">Target Akhir</th>
+                                    <th style="width:130px; text-align: right; color:#05cd99;">Realisasi DO</th>
+                                    <th style="width:75px; text-align: right; color:#ee5d50;">Sisa</th>
+                                    <th style="width:85px; text-align: center; color:#4318ff;">% Capai</th>
                                     <th style="width:95px; text-align: center;">Status</th>
-                                    <th style="width:100px; text-align: center;">Aksi</th>
+                                    <th style="width:130px; text-align: center;">Aksi Staff</th>
                                 </tr>
                             </thead>
                             <tbody id="tbody-schedule-today">
-                                <tr><td colspan="13" style="text-align:center; padding:25px; color:#8f9bba;">Memuat data schedule harian...</td></tr>
+                                <tr><td colspan="12" style="text-align:center; padding:25px; color:#8f9bba;">Memuat data schedule harian...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -3387,7 +3485,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbxuLWPXx_T96fLgPhqe-7rJVZ_jreumlRk4MyfYIwVj1EQ39xFEigs-iXXtJ7HoAfzlUg/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyCysoVaBtVk7EZehNr79423ryWpAj8yO2UlNfq6QHGZ-uN4jSan78IYPw0sRxVkAglYw/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -6368,6 +6466,7 @@
                     input.value = `${kode} - ${nama} - ${warna}`;
                     container.style.display = 'none';
                     checkAndAddRow(input, 'bbk');
+                    focusNextKodeInput(input, 'bbk');
                 };
                 container.appendChild(div);
             });
@@ -6478,7 +6577,7 @@
 
         async function loadScheduleProduksiData() {
             const tbody = document.getElementById('tbody-schedule-today');
-            if (tbody) tbody.innerHTML = '<tr><td colspan="14" style="text-align:center; padding:25px; color:#8f9bba;">Mengambil data schedule produksi...</td></tr>';
+            if (tbody) tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:25px; color:#4318ff; font-weight:700;">Mengambil schedule harian & data pengiriman DO...</td></tr>';
 
             const dateInp = document.getElementById('filter-sch-date');
             if (dateInp && !dateInp.value) {
@@ -6486,12 +6585,16 @@
             }
 
             try {
-                const data = await panggilBackend('getScheduleProduksiData', {});
-                window.rawScheduleData = data || [];
+                // Tarik data schedule dan data Buku Pengiriman (DO) secara bersamaan
+                const [dataSch, dataDO] = await Promise.all([
+                    panggilBackend('getScheduleProduksiData', {}),
+                    loadBukuPengirimanData()
+                ]);
+                window.rawScheduleData = dataSch || [];
                 populateScheduleKaruFilter();
                 filterScheduleTable();
             } catch (err) {
-                if (tbody) tbody.innerHTML = `<tr><td colspan="14" style="text-align:center; color:#ee5d50; padding:25px;">Gagal memuat: ${err.message}</td></tr>`;
+                if (tbody) tbody.innerHTML = `<tr><td colspan="13" style="text-align:center; color:#ee5d50; padding:25px;">Gagal memuat: ${err.message}</td></tr>`;
             }
         }
 
@@ -6520,65 +6623,215 @@
 
         function filterScheduleTable() {
             if (!window.rawScheduleData) return;
-            const unit = (document.getElementById('filter-sch-unit')?.value || '').toLowerCase();
-            const dateStr = document.getElementById('filter-sch-date')?.value || '';
-            const shift = (document.getElementById('filter-sch-shift')?.value || '').toLowerCase();
-            const karu = (document.getElementById('filter-sch-karu')?.value || '').toLowerCase();
+            const unit = (document.getElementById('filter-sch-unit')?.value || '').toLowerCase().replace(/^cv\s*/i, '');
+            const dateStr = document.getElementById('filter-sch-date')?.value || new Date().toISOString().slice(0, 10);
+            const filterType = (document.getElementById('filter-sch-type')?.value || '').toLowerCase();
+            const filterStatus = (document.getElementById('filter-sch-status')?.value || '').toLowerCase();
             const keyword = (document.getElementById('filter-sch-search')?.value || '').toLowerCase().trim();
 
             const roleLower = (window.currentUserRole || "").toLowerCase();
-            const isKaru = roleLower === 'karu';
-            const currentKaruName = (window.currentUserName || "").toLowerCase();
+            const isStaffOrHigher = ['author', 'supervisor', 'staff produksi', 'admin produksi'].includes(roleLower);
+
+            // Kunci tombol aksi jika bukan staff planner
+            ['btn-sch-create-full', 'btn-sch-import-excel', 'btn-sch-oper-sore'].forEach(id => {
+                const b = document.getElementById(id);
+                if (b) b.style.display = isStaffOrHigher ? 'inline-flex' : 'none';
+            });
 
             let targetBaruPcs = 0, hutangPcs = 0, realPcs = 0, sisaPcs = 0, operanPcs = 0;
 
-            const filtered = window.rawScheduleData.filter(item => {
-                if (isKaru && item.karu.toLowerCase() !== currentKaruName) return false;
-
-                const matchUnit = unit === '' || item.unit.toLowerCase().includes(unit.replace(/^cv\s*/i, ''));
-                
-                // TAMPILKAN JADWAL TANGGAL TERPILIH + JADWAL TERTUNGGAK KEMARIN (HUTANG TARGET)
-                const isItemDate = item.tanggal === dateStr;
-                const isPastDebt = (dateStr !== '' && item.tanggal < dateStr && item.sisa > 0);
-                const matchDate = (dateStr === '') || isItemDate || isPastDebt;
-
-                const matchShift = shift === '' || item.shift.toLowerCase() === shift;
-                const matchKaru = karu === '' || item.karu.toLowerCase() === karu;
-                const matchKw = keyword === '' || 
-                    item.noOm.toLowerCase().includes(keyword) || 
-                    item.kode.toLowerCase().includes(keyword) || 
-                    item.namaBarang.toLowerCase().includes(keyword) || 
-                    item.karu.toLowerCase().includes(keyword);
-
-                return matchUnit && matchDate && matchShift && matchKaru && matchKw;
+            // 1. FILTER STRICT DATE: Ambil schedule PERSIS pada tanggal yang dipilih
+            const baseSchedules = window.rawScheduleData.filter(item => {
+                const matchUnit = unit === '' || item.unit.toLowerCase().includes(unit);
+                const matchDate = (item.tanggal === dateStr);
+                return matchUnit && matchDate;
             });
 
-            let hasAutoDoOnDate = false;
-            // SINKRONISASI REAL-TIME: Ambil data realisasi aktual dari Buku Laporan OM & Pengiriman
-            const actualOmRows = (window.rawSisaOmData || []).slice(1);
+            // Buat salinan objek agar tidak merusak data master
+            const scheduleDisplayRows = baseSchedules.map(r => Object.assign({}, r));
+
+            // 2. SINKRONISASI REAL-TIME DENGAN BUKU PENGIRIMAN (DO)
+            const pengirimanList = window.rawBukuPengirimanData || [];
+            const doOnDate = pengirimanList.filter(d => d.tglKirim === dateStr && (unit === '' || d.unit.toLowerCase().includes(unit)));
+
+            const matchedDoIndexes = new Set();
+
+            scheduleDisplayRows.forEach(it => {
+                const cleanNoOm = String(it.noOm || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                const cleanKode = String(it.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                const cleanMotif = String(it.motif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+                let totalDo = 0;
+                let sjList = [];
+
+                doOnDate.forEach((d, dIdx) => {
+                    const dOm = String(d.noOm || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    const dKode = String(d.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    const dMotif = String(d.motif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+                    const matchOm = (dOm === cleanNoOm);
+                    const matchKode = (dKode === cleanKode);
+                    const matchMotif = (!cleanMotif || cleanMotif === '-' || !dMotif || dMotif === '-' || dMotif === cleanMotif);
+
+                    if (matchOm && matchKode && matchMotif) {
+                        const qKirim = parseFloat(d.qtyKirim) || 0;
+                        totalDo += qKirim;
+                        matchedDoIndexes.add(dIdx);
+                        if (d.noSj && !sjList.includes(d.noSj)) sjList.push(d.noSj);
+                    }
+                });
+
+                if (totalDo > 0) {
+                    it.realisasiPrd = totalDo;
+                    it.sjList = sjList;
+                } else {
+                    it.sjList = [];
+                }
+
+                // Kalkulasi Sisa & Persentase Tercapai
+                it.sisa = Math.max(0, it.targetAkhir - it.realisasiPrd);
+                it.persenCapai = it.targetAkhir > 0 ? Math.min(100, Math.round((it.realisasiPrd / it.targetAkhir) * 100)) : (it.realisasiPrd > 0 ? 100 : 0);
+
+                if (it.status !== 'Hold') {
+                    if (it.sisa === 0 && it.targetAkhir > 0) it.status = "Selesai";
+                    else if (it.realisasiPrd > 0) it.status = "In Progress";
+                    else it.status = "Open";
+                }
+            });
+
+            // 3. DETEKSI OTOMATIS: BARANG URGENT DI LUAR SCHEDULE
+            // Jika ada kiriman DO pada tanggal ini yang TIDAK PERNAH dijadwalkan oleh staff
+            doOnDate.forEach((d, dIdx) => {
+                if (!matchedDoIndexes.has(dIdx)) {
+                    const qKirim = parseFloat(d.qtyKirim) || 0;
+                    if (qKirim > 0) {
+                        scheduleDisplayRows.push({
+                            rowIdx: -1, // Penanda non-database
+                            tanggal: dateStr,
+                            unit: d.unit || "CV JHB 1",
+                            shift: "DO Urgent",
+                            tipeTarget: "⚡ Urgent Luar Schedule",
+                            noOm: d.noOm || "-",
+                            kode: d.kode || "-",
+                            namaBarang: d.namaBarang || "-",
+                            motif: d.motif || "-",
+                            supplier: d.supplier || "-",
+                            karu: "-",
+                            targetAwal: 0,
+                            operanMasuk: 0,
+                            operanKeluar: 0,
+                            targetAkhir: 0,
+                            realisasiPrd: qKirim,
+                            sisa: 0,
+                            persenCapai: 100,
+                            status: "Selesai (Urgent)",
+                            catatan: `Barang urgent dikirim via DO: ${d.noSj || '-'}`,
+                            sjList: [d.noSj || 'DO Urgent']
+                        });
+                    }
+                }
+            });
+
+            // 4. TERAPKAN FILTER TIPE, STATUS, & KEYWORD SEARCH
+            const finalFiltered = scheduleDisplayRows.filter(it => {
+                // Filter Tipe Target
+                if (filterType) {
+                    if (filterType === 'urgent' && !it.tipeTarget.toLowerCase().includes('urgent')) return false;
+                    if (filterType === 'hold' && it.status.toLowerCase() !== 'hold') return false;
+                    if (filterType === 'hutang' && !it.tipeTarget.toLowerCase().includes('hutang')) return false;
+                    if (filterType === 'operan' && !it.tipeTarget.toLowerCase().includes('operan')) return false;
+                    if (filterType === 'target baru' && !it.tipeTarget.toLowerCase().includes('target baru')) return false;
+                }
+
+                // Filter Status
+                if (filterStatus) {
+                    if (filterStatus === 'open' && it.status.toLowerCase() !== 'open') return false;
+                    if (filterStatus === 'in progress' && it.status.toLowerCase() !== 'in progress') return false;
+                    if (filterStatus === 'selesai' && !it.status.toLowerCase().includes('selesai')) return false;
+                    if (filterStatus === 'hold' && it.status.toLowerCase() !== 'hold') return false;
+                }
+
+                // Filter Keyword
+                if (keyword) {
+                    const matchKw = it.noOm.toLowerCase().includes(keyword) ||
+                        it.kode.toLowerCase().includes(keyword) ||
+                        it.namaBarang.toLowerCase().includes(keyword) ||
+                        (it.sjList && it.sjList.some(s => s.toLowerCase().includes(keyword)));
+                    if (!matchKw) return false;
+                }
+
+                return true;
+            });
+
+            // 5. UPDATE 4 BOX STATISTIK LIVING GLOSSY
+            finalFiltered.forEach(it => {
+                if (it.tipeTarget.includes('Urgent')) {
+                    realPcs += it.realisasiPrd;
+                } else if (it.status === 'Hold') {
+                    // Item di-hold tidak diakumulasi ke beban aktif
+                } else {
+                    if (it.tipeTarget.includes('Hutang')) hutangPcs += it.sisa;
+                    else targetBaruPcs += it.targetAkhir;
+                    realPcs += it.realisasiPrd;
+                    sisaPcs += it.sisa;
+                }
+            });
+
+            document.getElementById('stat-sch-target-baru').innerHTML = `${Number(targetBaruPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
+            document.getElementById('stat-sch-hutang').innerHTML = `${Number(hutangPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
+            document.getElementById('stat-sch-realisasi').innerHTML = `${Number(realPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
+            document.getElementById('stat-sch-sisa').innerHTML = `${Number(sisaPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
+
+            const totalTargetAktif = targetBaruPcs + hutangPcs;
+            const pctOverall = totalTargetAktif > 0 ? Math.min(100, Math.round((realPcs / totalTargetAktif) * 100)) : (realPcs > 0 ? 100 : 0);
+            document.getElementById('stat-sch-pct').textContent = `${pctOverall}% Tercapai (${dateStr})`;
+
+            renderScheduleTodayTable(finalFiltered);
+        }
 
             filtered.forEach(it => {
                 const cleanNoOm = String(it.noOm || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
                 const cleanKode = String(it.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                const cleanMotif = String(it.motif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-                // Cari kecocokan di Buku Laporan OM untuk mendapatkan Qty Realisasi terkini
-                const matchOM = actualOmRows.find(r => {
-                    const rOm = String(r[1] || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-                    const rKode = String(r[4] || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-                    return rOm === cleanNoOm && rKode === cleanKode;
-                });
+                let totalDoTerkirim = 0;
+                let sjList = [];
 
-                if (matchOM) {
-                    const realActual = parseFloat(String(matchOM[10] || 0).replace(/[^0-9.-]/g, '')) || 0;
-                    if (realActual > 0) {
-                        it.realisasiPrd = Math.max(it.realisasiPrd, realActual);
-                        it.sisa = Math.max(0, it.targetAkhir - it.realisasiPrd);
-                        if (it.sisa === 0) {
-                            it.status = "Selesai";
-                        } else {
-                            it.status = "In Progress";
+                // Cari kiriman DO yang cocok No OM, Kode Barang, dan Tanggal Schedule
+                pengirimanList.forEach(d => {
+                    const dOm = String(d.noOm || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    const dKode = String(d.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    const dMotif = String(d.motif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+                    const matchOm = (dOm === cleanNoOm);
+                    const matchKode = (dKode === cleanKode);
+                    const matchMotif = (!cleanMotif || cleanMotif === '-' || !dMotif || dMotif === '-' || dMotif === cleanMotif);
+                    
+                    // Cocokkan pengiriman DO pada tanggal schedule tersebut
+                    const matchDate = (d.tglKirim === it.tanggal);
+
+                    if (matchOm && matchKode && matchMotif && matchDate) {
+                        const qKirim = parseFloat(d.qtyKirim) || 0;
+                        totalDoTerkirim += qKirim;
+                        if (d.noSj && !sjList.includes(d.noSj)) {
+                            sjList.push(d.noSj);
                         }
                     }
+                });
+
+                // Update Realisasi dari DO jika ada kiriman pada tanggal tersebut
+                if (totalDoTerkirim > 0) {
+                    it.realisasiPrd = totalDoTerkirim;
+                    it.sjList = sjList; // Simpan daftar No SJ (misal: SJ-001, SJ-002)
+                } else {
+                    it.sjList = [];
+                }
+
+                it.sisa = Math.max(0, it.targetAkhir - it.realisasiPrd);
+                if (it.sisa === 0 && it.targetAkhir > 0) {
+                    it.status = "Selesai";
+                } else if (it.realisasiPrd > 0) {
+                    it.status = "In Progress";
                 }
 
                 const isDebt = it.tipeTarget.toLowerCase().includes('hutang') || (dateStr !== '' && it.tanggal < dateStr && it.sisa > 0);
@@ -6590,17 +6843,11 @@
                 realPcs += it.realisasiPrd;
                 sisaPcs += it.sisa;
                 operanPcs += it.operanKeluar;
-
-                if (it.tipeTarget.includes('Auto DO') && it.tanggal === dateStr) {
-                    hasAutoDoOnDate = true;
-                }
             });
 
-            // Tampilkan banner peringatan ramah jika schedule hari ini terisi otomatis dari DO
+            // Sembunyikan banner auto-do karena auto generate telah dimatikan
             const bannerAuto = document.getElementById('banner-auto-do-info');
-            if (bannerAuto) {
-                bannerAuto.style.display = hasAutoDoOnDate ? 'block' : 'none';
-            }
+            if (bannerAuto) bannerAuto.style.display = 'none';
 
             document.getElementById('stat-sch-target-baru').innerHTML = `${Number(targetBaruPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
             document.getElementById('stat-sch-hutang').innerHTML = `${Number(hutangPcs).toLocaleString('id-ID')} <span style="font-size:13px; color:#8f9bba;">Pcs</span>`;
@@ -6615,15 +6862,134 @@
             renderScheduleTodayTable(filtered);
         }
 
-        // RENDER PERSIS 13 KOLOM SESUAI THEAD (BEBAS DARI GESER KOLOM)
         function renderScheduleTodayTable(data) {
             const tbody = document.getElementById('tbody-schedule-today');
-            const dateStr = document.getElementById('filter-sch-date')?.value || '';
             if (!tbody) return;
             tbody.innerHTML = '';
 
             const roleLower = (window.currentUserRole || "").toLowerCase();
             const isStaffOrHigher = ['author', 'supervisor', 'staff produksi', 'admin produksi'].includes(roleLower);
+
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada schedule yang sesuai filter tanggal & kriteria.</td></tr>';
+                return;
+            }
+
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                const isUrgent = row.tipeTarget.includes('Urgent');
+                const isHold = row.status === 'Hold';
+
+                // Highlight Baris
+                if (isUrgent) {
+                    tr.style.backgroundColor = '#fffbeb';
+                    tr.style.borderLeft = '3.5px solid #f59e0b';
+                } else if (isHold) {
+                    tr.style.backgroundColor = '#f8fafc';
+                    tr.style.opacity = '0.75';
+                }
+
+                // Badge Tipe Target
+                let badgeTipe = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#e0e5ff; color:#4318ff;">✨ Target Baru</span>`;
+                if (isUrgent) {
+                    badgeTipe = `<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fef3c7; color:#b45309; border:1px solid #fde68a;">⚡ Urgent Luar Sch</span>`;
+                } else if (row.tipeTarget.includes('Hutang')) {
+                    badgeTipe = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fee2e2; color:#b91c1c;">⏳ Hutang Kemarin</span>`;
+                } else if (row.tipeTarget.includes('Operan')) {
+                    badgeTipe = `<span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:2px; background:#fef3c7; color:#b45309;">⇄ Limpahan</span>`;
+                }
+
+                // Badge Status
+                let statusBg = '#f1f5f9', statusColor = '#64748b';
+                if (isHold) { statusBg = '#fee2e2'; statusColor = '#b91c1c'; }
+                else if (row.status.includes('Selesai')) { statusBg = '#ebfcf6'; statusColor = '#05cd99'; }
+                else if (row.status === 'In Progress') { statusBg = '#fef3c7'; statusColor = '#d97706'; }
+                else if (row.status === 'Open') { statusBg = '#e0e5ff'; statusColor = '#4318ff'; }
+
+                // Progress Bar % Capai
+                const pct = row.persenCapai || 0;
+                const barColor = pct >= 100 ? '#05cd99' : (pct >= 50 ? '#38bdf8' : '#ee5d50');
+                const pctHtml = `
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+                        <span style="font-size:11.5px; font-weight:800; color:${barColor};">${pct}%</span>
+                        <div style="width:45px; height:4px; background:#e2e8f0; border-radius:2px; overflow:hidden;">
+                            <div style="width:${pct}%; height:100%; background:${barColor};"></div>
+                        </div>
+                    </div>
+                `;
+
+                // Tombol Aksi Khusus Staff
+                let actionBtnsHtml = '<span style="color:#cbd5e1;">-</span>';
+                if (isStaffOrHigher && !isUrgent && row.rowIdx > 0) {
+                    const btnHoldText = isHold ? '▶️ Aktifkan' : '⏸️ Hold';
+                    const btnHoldColor = isHold ? '#05cd99' : '#f59e0b';
+
+                    actionBtnsHtml = `
+                        <div style="display:flex; gap:4px; justify-content:center;">
+                            <button class="btn-modern" style="padding:3px 7px; font-size:10.5px; background:#fff; color:${btnHoldColor}; border:1px solid ${btnHoldColor};" onclick="toggleHoldScheduleItem(${row.rowIdx}, '${row.status}')" title="${isHold ? 'Resume Schedule' : 'Tunda/Hold Schedule'}">
+                                ${btnHoldText}
+                            </button>
+                            ${!isHold && row.sisa > 0 ? `
+                            <button class="btn-modern" style="padding:3px 7px; font-size:10.5px; background:#fff; color:#4318ff; border:1px solid #c7d2fe;" onclick="openHandoverModal(${row.rowIdx}, '${row.karu || 'Staff'}', '${row.shift || 'Shift 1'}', '${row.kode} - ${row.namaBarang}', ${row.sisa})" title="Oper Sisa Beban">
+                                ⇄ Oper
+                            </button>` : ''}
+                        </div>
+                    `;
+                }
+
+                const gabunganNamaMotif = `${row.namaBarang} ${row.motif && row.motif !== '-' ? `<span style="font-size:11px; color:#64748b; display:block;">Motif: ${row.motif}</span>` : ''}`;
+
+                tr.innerHTML = `
+                    <td>${row.unit}</td>
+                    <td style="text-align:center;">${badgeTipe}</td>
+                    <td style="font-weight:700; color:#4318ff;">${row.noOm}</td>
+                    <td style="font-weight:700;">${row.kode}</td>
+                    <td>${gabunganNamaMotif}</td>
+                    <td style="font-size:11.5px; color:#475569;">${row.supplier || '-'}</td>
+                    
+                    <td style="text-align:right; font-weight:800; background:#f8fafc; color:#1e1b4b;">${row.targetAkhir.toLocaleString('id-ID')}</td>
+                    <td style="text-align:right; font-weight:700; color:#05cd99;">
+                        ${row.realisasiPrd.toLocaleString('id-ID')}
+                        ${row.sjList && row.sjList.length > 0 ? `<div style="font-size:9.5px; color:#4318ff; font-weight:700; margin-top:2px;">${row.sjList.join(', ')}</div>` : ''}
+                    </td>
+                    <td style="text-align:right; font-weight:800; color:${row.sisa > 0 ? '#ee5d50' : '#05cd99'};">${row.sisa.toLocaleString('id-ID')}</td>
+                    <td style="text-align:center;">${pctHtml}</td>
+                    <td style="text-align:center;">
+                        <span style="padding:3px 8px; border-radius:2px; font-size:10.5px; font-weight:700; background:${statusBg}; color:${statusColor};">${row.status}</span>
+                    </td>
+                    <td style="text-align:center;">${actionBtnsHtml}</td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- FUNGSI TOGGLE HOLD / RESUME ITEM SCHEDULE ---
+        async function toggleHoldScheduleItem(rowIdx, currentStatus) {
+            const isHold = (currentStatus === 'Hold');
+            const targetStatus = isHold ? 'Open' : 'Hold';
+            const actionText = isHold ? 'mengaktifkan kembali' : 'menahan (HOLD)';
+
+            showDialog(`Apakah Anda yakin ingin <b>${actionText}</b> schedule baris ini?`, 'confirm', async () => {
+                showQuickSuccess("Memperbarui Status...");
+                try {
+                    const res = await panggilBackend('toggleHoldSchedule', {
+                        rowIdx: rowIdx,
+                        newStatus: targetStatus,
+                        userId: window.currentUserId || "",
+                        userName: window.currentUserName || "Staff"
+                    });
+
+                    if (res && res.success) {
+                        loadScheduleProduksiData();
+                    } else {
+                        showDialog("Gagal update status: " + (res ? res.message : 'Error'), "warning");
+                    }
+                } catch (e) {
+                    showDialog("Koneksi gagal: " + e.message, "warning");
+                }
+            });
+        }
 
             if (data.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:25px; color:#8f9bba;">Tidak ada data schedule yang cocok.</td></tr>';
@@ -6684,7 +7050,10 @@
                     <td style="text-align:right;">${row.targetAwal.toLocaleString('id-ID')}</td>
                     <td style="text-align:right;">${badgeOperan}</td>
                     <td style="text-align:right; font-weight:800; background:#f8fafc; color:#2b3674;">${row.targetAkhir.toLocaleString('id-ID')}</td>
-                    <td style="text-align:right; font-weight:700; color:#05cd99;">${row.realisasiPrd.toLocaleString('id-ID')}</td>
+                    <td style="text-align:right; font-weight:700; color:#05cd99;">
+                        ${row.realisasiPrd.toLocaleString('id-ID')}
+                        ${row.sjList && row.sjList.length > 0 ? `<div style="font-size:10px; color:#4318ff; font-weight:700; line-height:1.2; margin-top:2px;" title="No. SJ DO: ${row.sjList.join(', ')}">${row.sjList.join(', ')}</div>` : ''}
+                    </td>
                     <td style="text-align:right; font-weight:800; color:${row.sisa > 0 ? '#ee5d50' : '#05cd99'};">${row.sisa.toLocaleString('id-ID')}</td>
                     <td style="text-align:center;">
                         <span style="padding:3px 8px; border-radius:2px; font-size:11px; font-weight:700; background:${statusBadgeBg}; color:${statusColor};" title="${row.catatan}">${row.status}</span>
@@ -8767,10 +9136,18 @@
                 activeIndex = (activeIndex - 1 + items.length) % items.length;
             } else if (event.key === 'Enter') {
                 event.preventDefault();
-                if (activeIndex > -1) {
-                    items[activeIndex].click();
-                } else if (items.length > 0) {
-                    items[0].click();
+                if (container && container.style.display !== 'none' && items.length > 0) {
+                    if (activeIndex > -1 && items[activeIndex]) {
+                        items[activeIndex].click();
+                    } else {
+                        items[0].click();
+                    }
+                } else {
+                    // Jika dropdown sugesti sudah tertutup, Enter langsung turun ke baris Kode berikutnya
+                    let type = 'prod';
+                    if (inputEl.classList.contains('bs-barang-search')) type = 'bs';
+                    if (inputEl.classList.contains('bbk-barang-search')) type = 'bbk';
+                    focusNextKodeInput(inputEl, type);
                 }
                 return;
             } else if (event.key === 'Escape') {
@@ -8791,6 +9168,136 @@
                 }
             });
         }
+
+        // --- MESIN PEMERCEPAT INPUT KEYBOARD LAPTOP (ENTER KODE & ENTER QTY) ---
+        function focusNextKodeInput(currentInput, type) {
+            let rowSelector = '.barang-row-item';
+            let searchSelector = '.input-barang-search';
+            let containerId = 'dynamic-rows-container';
+
+            if (type === 'bs') {
+                rowSelector = '.bs-row-item';
+                searchSelector = '.bs-barang-search';
+                containerId = 'dynamic-bs-rows-container';
+            } else if (type === 'bbk') {
+                rowSelector = '.bbk-row-item';
+                searchSelector = '.bbk-barang-search';
+                containerId = 'dynamic-bbk-rows-container';
+            }
+
+            const currentRow = currentInput.closest(rowSelector);
+            if (!currentRow) return;
+
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            let allRows = Array.from(container.querySelectorAll(rowSelector));
+            let currentIndex = allRows.indexOf(currentRow);
+
+            // Jika berada di baris terakhir, otomatis buatkan baris baru
+            if (currentIndex === allRows.length - 1) {
+                forceAddRow(type);
+                allRows = Array.from(container.querySelectorAll(rowSelector));
+            }
+
+            const nextRow = allRows[currentIndex + 1];
+            if (nextRow) {
+                const nextKode = nextRow.querySelector(searchSelector);
+                if (nextKode) {
+                    setTimeout(() => {
+                        nextKode.focus();
+                        nextKode.select();
+                    }, 50);
+                }
+            }
+        }
+
+        function focusNextQtyInput(currentInput, type) {
+            let rowSelector = '.barang-row-item';
+            let qtySelector = '.input-qty-val';
+            let containerId = 'dynamic-rows-container';
+
+            if (type === 'bs') {
+                rowSelector = '.bs-row-item';
+                qtySelector = '.bs-qty-val';
+                containerId = 'dynamic-bs-rows-container';
+            } else if (type === 'bbk') {
+                rowSelector = '.bbk-row-item';
+                qtySelector = '.bbk-qty-val';
+                containerId = 'dynamic-bbk-rows-container';
+            }
+
+            const currentRow = currentInput.closest(rowSelector);
+            if (!currentRow) return;
+
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            let allRows = Array.from(container.querySelectorAll(rowSelector));
+            let currentIndex = allRows.indexOf(currentRow);
+
+            // Jika di baris terakhir, otomatis buatkan baris baru
+            if (currentIndex === allRows.length - 1) {
+                forceAddRow(type);
+                allRows = Array.from(container.querySelectorAll(rowSelector));
+            }
+
+            const nextRow = allRows[currentIndex + 1];
+            if (nextRow) {
+                const nextQty = nextRow.querySelector(qtySelector);
+                if (nextQty) {
+                    setTimeout(() => {
+                        nextQty.focus();
+                        nextQty.select(); // Otomatis blok angka 0 agar langsung tertimpa
+                    }, 50);
+                }
+            }
+        }
+
+        function focusPrevQtyInput(currentInput, type) {
+            let rowSelector = '.barang-row-item';
+            let qtySelector = '.input-qty-val';
+
+            if (type === 'bs') {
+                rowSelector = '.bs-row-item';
+                qtySelector = '.bs-qty-val';
+            } else if (type === 'bbk') {
+                rowSelector = '.bbk-row-item';
+                qtySelector = '.bbk-qty-val';
+            }
+
+            const currentRow = currentInput.closest(rowSelector);
+            if (!currentRow) return;
+
+            const prevRow = currentRow.previousElementSibling;
+            if (prevRow && prevRow.matches(rowSelector)) {
+                const prevQty = prevRow.querySelector(qtySelector);
+                if (prevQty) {
+                    prevQty.focus();
+                    prevQty.select();
+                }
+            }
+        }
+
+        // Listener Global untuk Enter & Panah Naik/Turun di Kolom QTY
+        document.addEventListener('keydown', function(e) {
+            if (e.target.matches('.input-qty-val, .bs-qty-val, .bbk-qty-val')) {
+                let type = 'prod';
+                if (e.target.classList.contains('bs-qty-val')) type = 'bs';
+                if (e.target.classList.contains('bbk-qty-val')) type = 'bbk';
+
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    focusNextQtyInput(e.target, type);
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    focusNextQtyInput(e.target, type);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    focusPrevQtyInput(e.target, type);
+                }
+            }
+        });
 
         // Helper untuk menandai kata kunci pencarian dengan Bold-Badge yang kontras dan fokus
         function highlightSearchBadge(fullText, queryStr) {
@@ -8905,8 +9412,8 @@
                 div.onclick = function() {
                     input.value = `${kode} - ${nama} - ${warna}`;
                     container.style.display = 'none';
-                    updateQtyStokDisplay(input);
-                    checkAndAddRow(input, 'prod');
+                    checkAndAddRow(input, 'bs');
+                    focusNextKodeInput(input, 'bs');
                 };
                 
                 container.appendChild(div);
