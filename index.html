@@ -9134,11 +9134,41 @@
             const container = inputEl.nextElementSibling;
             if (!container) return;
 
-            // Jika dropdown masih tertutup dan user menekan tombol panah, langsung buka mode dropdown
+            // 1. Tangani Tombol Enter
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const isDropdownOpen = (container.style.display !== 'none');
+                const items = container.querySelectorAll('.suggestion-item, .bs-suggestion-item');
+
+                if (isDropdownOpen && items.length > 0) {
+                    let activeIndex = -1;
+                    items.forEach((item, index) => {
+                        if (item.classList.contains('active-suggestion')) activeIndex = index;
+                    });
+                    if (activeIndex > -1 && items[activeIndex]) {
+                        items[activeIndex].click();
+                    } else {
+                        items[0].click();
+                    }
+                } else {
+                    // Jika dropdown sudah tertutup, Enter langsung memastikan stok terhitung & turun ke baris baru
+                    let type = 'prod';
+                    if (inputEl.classList.contains('bs-barang-search')) type = 'bs';
+                    if (inputEl.classList.contains('bbk-barang-search')) type = 'bbk';
+
+                    if (type === 'prod') updateQtyStokDisplay(inputEl);
+                    focusNextKodeInput(inputEl, type);
+                }
+                return;
+            }
+
+            // 2. Jika dropdown tertutup dan user menekan panah, buka dropdown
             if (container.style.display === 'none' && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
                 event.preventDefault();
                 if (inputEl.classList.contains('bs-barang-search')) {
                     handleBsInput(inputEl, true);
+                } else if (inputEl.classList.contains('bbk-barang-search')) {
+                    handleBbkInput(inputEl, true);
                 } else {
                     handleBarangInput(inputEl, true);
                 }
@@ -9146,15 +9176,18 @@
             }
 
             if (container.style.display === 'none') return;
-            
+
+            if (event.key === 'Escape') {
+                container.style.display = 'none';
+                return;
+            }
+
             const items = container.querySelectorAll('.suggestion-item, .bs-suggestion-item');
             if (items.length === 0) return;
 
             let activeIndex = -1;
             items.forEach((item, index) => {
-                if (item.classList.contains('active-suggestion')) {
-                    activeIndex = index;
-                }
+                if (item.classList.contains('active-suggestion')) activeIndex = index;
             });
 
             if (event.key === 'ArrowDown') {
@@ -9163,25 +9196,6 @@
             } else if (event.key === 'ArrowUp') {
                 event.preventDefault();
                 activeIndex = (activeIndex - 1 + items.length) % items.length;
-            } else if (event.key === 'Enter') {
-                event.preventDefault();
-                if (container && container.style.display !== 'none' && items.length > 0) {
-                    if (activeIndex > -1 && items[activeIndex]) {
-                        items[activeIndex].click();
-                    } else {
-                        items[0].click();
-                    }
-                } else {
-                    // Jika dropdown sugesti sudah tertutup, Enter langsung turun ke baris Kode berikutnya
-                    let type = 'prod';
-                    if (inputEl.classList.contains('bs-barang-search')) type = 'bs';
-                    if (inputEl.classList.contains('bbk-barang-search')) type = 'bbk';
-                    focusNextKodeInput(inputEl, type);
-                }
-                return;
-            } else if (event.key === 'Escape') {
-                container.style.display = 'none';
-                return;
             } else {
                 return;
             }
@@ -9236,7 +9250,7 @@
                     setTimeout(() => {
                         nextKode.focus();
                         nextKode.select();
-                    }, 50);
+                    }, 60);
                 }
             }
         }
@@ -9441,8 +9455,8 @@
                 div.onclick = function() {
                     input.value = `${kode} - ${nama} - ${warna}`;
                     container.style.display = 'none';
-                    checkAndAddRow(input, 'bs');
-                    focusNextKodeInput(input, 'bs');
+                    updateQtyStokDisplay(input);
+                    focusNextKodeInput(input, 'prod');
                 };
                 
                 container.appendChild(div);
