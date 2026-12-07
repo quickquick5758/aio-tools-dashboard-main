@@ -2017,112 +2017,109 @@
                 </div>
             </div>
 
-            <!-- 2.5 FORM INPUT BBK (PENGECEKAN BAHAN BAKU) -->
+            <!-- 2.5 FORM INPUT BBK INSTAN BY PILIH DOKUMEN OM / SJ (ANTI DOUBLE INPUT) -->
             <div id="view-input-bbk" class="view-section">
                 <div class="input-wrapper">
-                    <div style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
                         <div>
-                            <h3 class="text-secondary font-bold">Input Hasil Pengecekan Bahan Baku</h3>
-                            <p style="font-size:12px; color:#8f9bba;">Catat hasil penghitungan fisik bahan baku sebelum proses produksi</p>
+                            <h3 class="text-secondary font-bold" style="font-size:18px; margin:0;">Pengecekan Fisik Bahan Baku Masuk (BBK)</h3>
+                            <p style="font-size:12px; color:#8f9bba; margin:2px 0 0 0;">Pilih No. OM / SJ untuk memunculkan rincian barang secara instan & cegah double input</p>
                         </div>
-                        <button class="btn-modern" onclick="switchView('buku-pengecekan')">Kembali</button>
+                        <button class="btn-modern" style="background:#f1f5f9; color:#475569;" onclick="switchView('buku-pengecekan')">&larr; Kembali ke Buku</button>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 15px;">
-                        <div class="form-group">
-                            <label>Pilih Unit <span class="text-danger">*</span></label>
-                            <select id="bbk-unit" class="form-control">
-                                <option value="">-- Pilih Unit --</option>
-                                <option value="CV JHB 1">CV JHB 1</option>
-                                <option value="CV JHB 2">CV JHB 2</option>
-                                <option value="CV JHB 5">CV JHB 5</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Tanggal Pengecekan <span class="text-danger">*</span></label>
-                            <input type="date" id="bbk-date" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label>Pekerjaan / Bagian <span class="text-danger">*</span></label>
-                            <input type="text" id="bbk-pek" list="list-bbk-pek" class="form-control" placeholder="Ketik / pilih pekerjaan..." onclick="this.select()">
-                            <datalist id="list-bbk-pek">
-                                <option value="Bahan Baku Masuk"></option>
-                                <option value="Pengembalian Retur"></option>
-                                <option value="Lain-Lain"></option>
-                            </datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>Nama Operator / Pemeriksa <span class="text-danger">*</span></label>
-                            <input type="text" id="bbk-operator" class="form-control" placeholder="Nama Operator / Helper...">
-                        </div>
-                        <div class="form-group">
-                            <label>Shift <span class="text-danger">*</span></label>
-                            <select id="bbk-shift" class="form-control">
-                                <option value="">-- Pilih Shift --</option>
-                                <option>Shift 1</option>
-                                <option>Shift 2</option>
-                                <option>Shift 3</option>
-                                <option>Non-Shift</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Supplier <span class="text-danger">*</span></label>
-                            <input type="text" id="bbk-supplier" list="list-bbk-supplier" class="form-control" placeholder="Ketik / pilih supplier..." onclick="this.select()">
-                            <datalist id="list-bbk-supplier"></datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>Referensi Dokumen / No. SJ <span class="text-danger">*</span></label>
-                            <input type="text" id="bbk-ref" class="form-control" placeholder="">
-                        </div>
-                        <div class="form-group">
-                            <label>Referensi No. OM</label>
-                            <input type="text" id="bbk-ref-om" class="form-control" placeholder="">
-                        </div>
-                        <div class="form-group">
-                            <label>Keterangan Header</span></label>
-                            <input type="text" id="bbk-ket-header" class="form-control">
-                        </div>
-                    </div>
-
-                    <hr style="margin: 20px 0;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
-                        <label style="font-weight: 700; color: #2b3674; margin-bottom: 0;">Rincian Bahan Baku yang Diperiksa <span class="text-danger">*</span></label>
-                        <div id="btn-ocr-wrapper-bbk" style="display:none;">
-                            <input type="file" id="ocr-input-bbk" accept="image/*" capture="environment" style="display:none;" onchange="handleOCRImageSelected(this, 'bbk')">
-                            <button type="button" class="btn-modern" style="background:#8b5cf6; color:#fff; padding:6px 12px; font-size:12px; display:inline-flex; align-items:center; gap:6px;" onclick="document.getElementById('ocr-input-bbk').click()">
-                                <svg style="width:14px;height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                                Scan Tulisan Tangan
-                            </button>
-                        </div>
-                    </div>
-                    <div class="scrollable-form-container">
-                        <div style="display: grid; grid-template-columns: 3fr 1fr 2fr 40px; gap: 8px; margin-bottom: 5px;">
-                            <label style="font-size: 12px; font-weight: 700; color: #2b3674;">Detail Barang <span class="text-danger">*</span></label>
-                            <label style="font-size: 12px; font-weight: 700; color: #2b3674;">Qty Cek <span class="text-danger">*</span></label>
-                            <label style="font-size: 12px; font-weight: 700; color: #2b3674;">Keterangan / Kondisi</label>
-                            <div></div>
-                        </div>
-                        <div id="dynamic-bbk-rows-container">
-                            <div class="bbk-row-item" style="display: grid; grid-template-columns: 3fr 1fr 2fr 40px; gap: 8px; align-items: start; margin-bottom: 5px;">
-                                <div class="form-group" style="position: relative; margin-bottom:0;">
-                                    <input type="text" class="form-control bbk-barang-search" placeholder="Ketik kode / nama barang..." autocomplete="off" onfocus="handleBbkInput(this, true)" onclick="handleBbkInput(this, true)" oninput="debouncedHandleBbkInput(this)" onkeydown="navigateSuggestions(event, this)" style="margin-top:0; padding:10px;">
-                                    <div class="bbk-barang-suggestions" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #e0e5f2; border-radius: 2px; max-height: 200px; overflow-y: auto; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 4px;"></div>
-                                </div>
-                                <div class="form-group" style="margin-bottom:0;"><input type="text" inputmode="numeric" class="form-control bbk-qty-val" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="0" style="margin-top:0; padding:10px;"></div>
-                                <div class="form-group" style="margin-bottom:0;"><input type="text" class="form-control bbk-ket-val" oninput="this.value = this.value.toUpperCase()" placeholder="KONDISI BAIK / SESUAI..." style="margin-top:0; padding:10px;"></div>
-                                <button type="button" onclick="removeBbkRow(this)" style="background: #fce8e8; color: #ee5d50; border: none; border-radius: 2px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Hapus Baris">
-                                    <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                </button>
+                    <!-- AREA PEMILIHAN UTAMA DOKUMEN MASUK -->
+                    <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:6px; padding:16px; margin-bottom: 20px;">
+                        <div style="display:grid; grid-template-columns: 1.3fr 1.7fr 1fr 0.8fr; gap: 12px; align-items:end; margin-bottom:14px;">
+                            <div class="form-group" style="margin:0;">
+                                <label style="font-size:12px; font-weight:800; color:#4318ff;">PILIH PELANGGAN / SUPPLIER <span class="text-danger">*</span></label>
+                                <select id="bbk-select-supplier" class="form-control" style="height:44px; font-weight:800; color:#1e1b4b; border:1.5px solid #4318ff; background:#fff;" onchange="onSelectBbkSupplier(this.value)">
+                                    <option value="">-- Pilih Pelanggan --</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <label style="font-size:12px; font-weight:800; color:#2b3674;">PILIH NO. OM (BELUM SELESAI CEK) <span class="text-danger">*</span></label>
+                                <select id="bbk-select-om" class="form-control" style="height:44px; font-weight:800; color:#1e1b4b; border:1.5px solid #cbd5e1; background:#fff;" onchange="onSelectBbkOmDoc(this.value)">
+                                    <option value="">-- Pilih Pelanggan Terlebih Dahulu --</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <label style="font-size:11.5px; font-weight:700;">No. Surat Jalan Vendor / SJ Fisik <span class="text-danger">*</span></label>
+                                <input type="text" id="bbk-ref-sj-fisik" class="form-control" placeholder="Contoh: SJ-2026-XXXX..." style="height:44px;" required>
+                            </div>
+                            <div class="form-group" style="margin:0;">
+                                <label style="font-size:11.5px; font-weight:700;">Shift Pengecekan <span class="text-danger">*</span></label>
+                                <select id="bbk-shift" class="form-control" style="height:44px;">
+                                    <option value="Shift 1">Shift 1</option>
+                                    <option value="Shift 2">Shift 2</option>
+                                    <option value="Shift 3">Shift 3</option>
+                                    <option value="Non-Shift">Non-Shift</option>
+                                </select>
                             </div>
                         </div>
-                        <button type="button" class="btn-modern" style="margin-top:12px; background:#d1fae5; color:#065f46; border:1px solid #a7f3d0; padding:6px 14px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:6px; transition:0.3s; box-shadow:0 2px 5px rgba(5,205,153,0.1);" onclick="forceAddRow('bbk')" onmouseover="this.style.background='#bbf7d0'" onmouseout="this.style.background='#d1fae5'">
-                            <svg style="width:14px;height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg> Tambah Baris
-                        </button>
+
+                        <!-- KARTU INFORMASI OTOMATIS DARI DOKUMEN BERJEJER DENGAN CATATAN HEADER -->
+                        <div style="display:grid; grid-template-columns: 0.8fr 1.4fr 0.8fr 1fr 1.8fr; gap:12px; align-items:center; background:#fff; border:1px solid #e2e8f0; border-radius:4px; padding:12px;">
+                            <div>
+                                <span style="font-size:10.5px; color:#8f9bba; font-weight:700; text-transform:uppercase;">Unit Penerima:</span>
+                                <div id="bbk-info-unit" style="font-weight:800; color:#1e1b4b; font-size:13px;">-</div>
+                            </div>
+                            <div>
+                                <span style="font-size:10.5px; color:#8f9bba; font-weight:700; text-transform:uppercase;">Supplier / Pelanggan:</span>
+                                <div id="bbk-info-supplier" style="font-weight:800; color:#05cd99; font-size:13px;">-</div>
+                            </div>
+                            <div>
+                                <span style="font-size:10.5px; color:#8f9bba; font-weight:700; text-transform:uppercase;">Tanggal Cek:</span>
+                                <div id="bbk-info-tgl" style="font-weight:700; color:#2b3674; font-size:13px;">-</div>
+                            </div>
+                            <div>
+                                <span style="font-size:10.5px; color:#8f9bba; font-weight:700; text-transform:uppercase;">Pemeriksa:</span>
+                                <div id="bbk-info-operator" style="font-weight:700; color:#4318ff; font-size:13px;">-</div>
+                            </div>
+                            <div>
+                                <span style="font-size:10.5px; color:#8f9bba; font-weight:700; text-transform:uppercase; display:block; margin-bottom:2px;">Catatan Tambahan Header:</span>
+                                <input type="text" id="bbk-ket-header" class="form-control" placeholder="Contoh: Kemasan karung utuh / Segel aman..." style="height:34px; margin-top:0; font-size:12.5px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL PENGECEKAN FISIK INSTAN DENGAN SISTEM CENTANG -->
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px; flex-wrap:wrap; gap:8px;">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span style="font-size:12.5px; font-weight:800; color:#2b3674; text-transform:uppercase;">Rincian Barang & Hasil Cek Fisik:</span>
+                            <span id="bbk-checked-counter" style="background:#e0e5ff; color:#4318ff; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:3px;">0 Item Dicentang</span>
+                        </div>
+                        <span style="font-size:11.5px; color:#05cd99; font-weight:700;">💡 Hanya baris barang yang DICENTANG (☑️) yang akan disimpan ke sistem</span>
+                    </div>
+
+                    <div class="table-container" style="max-height:50vh; overflow-y:auto; border:1.5px solid #cbd5e1; border-radius:4px; margin-bottom:16px;">
+                        <table class="table-thin" id="table-bbk-instant-items">
+                            <thead>
+                                <tr style="background:#f8fafc;">
+                                    <th style="width:42px; text-align:center;">
+                                        <input type="checkbox" id="bbk-check-all" class="chk-lg" onchange="toggleBbkCheckAll(this)" title="Centang / Lepas Semua">
+                                    </th>
+                                    <th style="width:40px; text-align:center;">No</th>
+                                    <th>Kode - Nama Barang - Motif</th>
+                                    <th style="width:110px; text-align:right;">Qty Dokumen</th>
+                                    <th style="width:130px; text-align:right; color:#4318ff; background:#eff6ff;">Qty Fisik Cek <span class="text-danger">*</span></th>
+                                    <th style="width:120px; text-align:center;">Status Selisih</th>
+                                    <th style="width:200px;">Kondisi / Catatan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-bbk-instant-items">
+                                <tr>
+                                    <td colspan="7" style="text-align:center; padding:35px; color:#8f9bba;">Silakan pilih No. OM di atas untuk menampilkan rincian barang.</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
                     <div class="button-center">
-                        <button class="btn-modern" style="background:#ee5d50;" onclick="confirmClearBbkForm()">Bersihkan</button>
-                        <button class="btn-modern" style="background:#10b981;" onclick="saveBbkData()">Submit</button>
+                        <button class="btn-modern" style="background:#ee5d50;" onclick="clearBbkForm()">Bersihkan</button>
+                        <button id="btn-submit-bbk-instant" class="btn-modern" style="background:#10b981; font-weight:800; padding:12px 30px;" onclick="saveBbkData()">
+                            Simpan Hasil Pengecekan &rarr;
+                        </button>
                     </div>
                 </div>
             </div>
@@ -2760,53 +2757,53 @@
             <!-- 7. VIEW SISA OM (HALAMAN DASHBOARD STATISTIK OM: GROUP A, B, C) -->
             <div id="view-sisa-om" class="view-section" style="padding-bottom: 100px;">
                 <div id="capture-area-sisa-om">
-                <!-- GROUP A: 4 BOX STATISTIK UTAMA (MODERN STYLISH SHARP) -->
+                <!-- GROUP A: 4 BOX STATISTIK UTAMA (KLIK LANGSUNG MENUJU RINCIAN OM) -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 20px;">
                     <!-- 1. Total Dokumen OM -->
-                    <div class="card" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #4318ff; background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%); position: relative; overflow: hidden;">
+                    <div class="card card-living-glossy" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #4318ff; background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%); cursor:pointer;" onclick="navigateOmStatToRincian('all')" title="Klik untuk membuka rincian semua No. OM">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                             <span style="font-size: 11px; color: #64748b; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Total Dokumen OM</span>
                             <span style="width: 28px; height: 28px; border-radius: 2px; background: #e0e5ff; color: #4318ff; display: flex; align-items: center; justify-content: center; font-size: 14px;">📋</span>
                         </div>
                         <h3 id="stat-om-total" style="font-size: 28px; color: #1e1b4b; font-weight: 800; margin: 2px 0 6px 0; letter-spacing: -0.5px;">0</h3>
-                        <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #8f9bba; background: #fff; padding: 2px 8px; border-radius: 2px; border: 1px solid #e2e8f0;">
-                            Jumlah No. OM Terdaftar
+                        <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #4318ff;">
+                            Buka Semua Rincian &rarr;
                         </div>
                     </div>
 
                     <!-- 2. OM Terselesaikan -->
-                    <div class="card" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #05cd99; background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%); position: relative; overflow: hidden;">
+                    <div class="card card-living-glossy" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #05cd99; background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%); cursor:pointer;" onclick="navigateOmStatToRincian('selesai')" title="Klik untuk memfilter rincian OM yang sudah selesai">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                             <span style="font-size: 11px; color: #047857; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">OM Terselesaikan</span>
                             <span style="width: 28px; height: 28px; border-radius: 2px; background: #ebfcf6; color: #05cd99; display: flex; align-items: center; justify-content: center; font-size: 14px;">✅</span>
                         </div>
                         <h3 id="stat-om-selesai" style="font-size: 28px; color: #05cd99; font-weight: 800; margin: 2px 0 6px 0; letter-spacing: -0.5px;">0</h3>
                         <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #047857; background: #d1fae5; padding: 2px 8px; border-radius: 2px;">
-                            <span id="stat-om-selesai-pct">0% Selesai</span>
+                            <span id="stat-om-selesai-pct">0% Selesai &rarr;</span>
                         </div>
                     </div>
 
                     <!-- 3. Sisa OM (Belum Selesai) -->
-                    <div class="card" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #ee5d50; background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%); position: relative; overflow: hidden;">
+                    <div class="card card-living-glossy" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #ee5d50; background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%); cursor:pointer;" onclick="navigateOmStatToRincian('sisa')" title="Klik untuk memfilter rincian OM yang belum selesai">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                             <span style="font-size: 11px; color: #b91c1c; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Sisa OM (Belum Selesai)</span>
                             <span style="width: 28px; height: 28px; border-radius: 2px; background: #fce8e8; color: #ee5d50; display: flex; align-items: center; justify-content: center; font-size: 14px;">⏳</span>
                         </div>
                         <h3 id="stat-om-sisa" style="font-size: 28px; color: #ee5d50; font-weight: 800; margin: 2px 0 6px 0; letter-spacing: -0.5px;">0</h3>
                         <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #b91c1c; background: #fee2e2; padding: 2px 8px; border-radius: 2px;">
-                            Outstanding Order
+                            Lihat Order Sisa &rarr;
                         </div>
                     </div>
 
                     <!-- 4. Total Qty Sisa (Pcs) -->
-                    <div class="card" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #f59e0b; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); position: relative; overflow: hidden;">
+                    <div class="card card-living-glossy" style="padding: 16px 18px; border: 1px solid #cbd5e1; border-top: 3.5px solid #f59e0b; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); cursor:pointer;" onclick="navigateOmStatToRincian('sisa')" title="Klik untuk memfilter barang fisik yang masih tersisa">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                             <span style="font-size: 11px; color: #b45309; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Total Qty Sisa (Pcs)</span>
                             <span style="width: 28px; height: 28px; border-radius: 2px; background: #fef3c7; color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 14px;">📦</span>
                         </div>
                         <h3 id="stat-om-sisa-pcs" style="font-size: 28px; color: #d97706; font-weight: 800; margin: 2px 0 6px 0; letter-spacing: -0.5px;">0</h3>
                         <div style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #92400e; background: #fff; padding: 2px 8px; border-radius: 2px; border: 1px solid #fef3c7;">
-                            Fisik Barang Tertunggak
+                            Fisik Tertunggak &rarr;
                         </div>
                     </div>
                 </div>
@@ -3555,7 +3552,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbwxh_fEsVUb_zqwtvZ1IJonF7002wT1kKejkIy51vvUQ_ph9foTBsXrxGiyGaeFkRS3DQ/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbwSk_xENfg27JxrCAktGIOc_30_appevmWYOJJYCZONud-wdi_ydvRttMdvVzaUm0z1uA/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -3743,7 +3740,7 @@
         // Fungsi mereset waktu 1 Jam (3.600.000 ms) saat user melakukan aktivitas
         function resetLogoutTimer() {
             clearTimeout(logoutTimer);
-            logoutTimer = setTimeout(() => confirmLogout(null, true), 3600000); 
+            logoutTimer = setTimeout(() => confirmLogout(null, true), 10800000); 
         }
 
         // Cek Local Storage (Memory Login Browser)
@@ -3959,10 +3956,10 @@
                     document.getElementById('stat-qty-prod').innerHTML = `${Number(res.qty.prod).toLocaleString('id-ID')} <span>Pcs</span>`;
                     document.getElementById('stat-qty-kirim').innerHTML = `${Number(res.qty.kirim).toLocaleString('id-ID')} <span>Pcs</span>`;
                     
-                    // Populate Rupiah Stats
-                    document.getElementById('stat-rp-masuk').textContent = `Rp ${Number(res.rp.masuk).toLocaleString('id-ID')}`;
-                    document.getElementById('stat-rp-prod').textContent = `Rp ${Number(res.rp.prod).toLocaleString('id-ID')}`;
-                    document.getElementById('stat-rp-kirim').textContent = `Rp ${Number(res.rp.kirim).toLocaleString('id-ID')}`;
+                    // Populate Rupiah Stats (Dibulatkan utuh tanpa angka koma / desimal)
+                    document.getElementById('stat-rp-masuk').textContent = `Rp ${Math.round(res.rp.masuk || 0).toLocaleString('id-ID')}`;
+                    document.getElementById('stat-rp-prod').textContent = `Rp ${Math.round(res.rp.prod || 0).toLocaleString('id-ID')}`;
+                    document.getElementById('stat-rp-kirim').textContent = `Rp ${Math.round(res.rp.kirim || 0).toLocaleString('id-ID')}`;
 
                     // PERBAIKAN: Pastikan Author dan level berwenang langsung melihat nominal Rupiah saat dashboard dimuat
                     const cleanRoleCheck = String(window.currentUserRole || '').toLowerCase().trim();
@@ -4364,9 +4361,7 @@
                     if (!isEditMode) clearForm();
                 }
                 if(viewName === 'input-bbk') {
-                    ensureMasterBarangLoaded().then(() => {
-                        populateBbkSupplierDropdown();
-                    });
+                    loadBbkOmLookupOptions();
                 }
                 if(viewName === 'input-bs') {
                     if (!isEditMode) clearBsForm();
@@ -5258,35 +5253,83 @@
                         }
 
                         let rincianDocTr = '';
-                        let totalQty = 0;
+                        let totalQtyDokumen = 0;
+                        let totalQtyFisik = 0;
+                        let totalSelisih = 0;
+
+                        // Ambil data OM untuk pencocokan Qty Dokumen
+                        if (!window.rawSisaOmData || window.rawSisaOmData.length <= 1) {
+                            try { window.rawSisaOmData = await panggilBackend('getSisaOmData', {}) || []; } catch(e){}
+                        }
+                        const actualOmRows = (window.rawSisaOmData || []).slice(1);
+
                         if (window.rawBbkDetailData && window.rawBbkDetailData.length > 0) {
-                            const details = window.rawBbkDetailData.filter(r => r[3] === idLaporan);
+                            const details = window.rawBbkDetailData.filter(r => String(r[3] || '').trim() === String(idLaporan || '').trim());
                             if (details.length > 0) {
                                 rincianDocTr = details.map((d, idx) => {
-                                    totalQty += parseFloat(d[13]) || 0;
+                                    const refOm = String(d[8] || '').trim().toUpperCase();
+                                    const refSj = String(d[7] || '-').trim();
+                                    const kode = String(d[9] || '').trim().toUpperCase();
+                                    let motif = String(d[12] || '-').trim().toUpperCase();
+                                    if (motif === '') motif = '-';
+
+                                    // Cocokkan ke data OM untuk mendapatkan Qty Dokumen asli
+                                    const matchedOm = actualOmRows.find(omRow => {
+                                        const omNo = String(omRow[1] || '').trim().toUpperCase();
+                                        const omKode = String(omRow[4] || '').trim().toUpperCase();
+                                        let omMotif = String(omRow[7] || '-').trim().toUpperCase();
+                                        if (omMotif === '') omMotif = '-';
+                                        return omNo === refOm && omKode === kode && (motif === '-' || omMotif === '-' || omMotif === motif);
+                                    });
+
+                                    const qFisik = parseFloat(d[13]) || 0;
+                                    const qDokumen = matchedOm ? (parseFloat(matchedOm[9]) || qFisik) : qFisik;
+                                    const diff = qFisik - qDokumen;
+
+                                    totalQtyDokumen += qDokumen;
+                                    totalQtyFisik += qFisik;
+                                    totalSelisih += diff;
+
+                                    let badgeDiff = `<span style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; background:#ebfcf6; color:#05cd99;">✅ Pas (0)</span>`;
+                                    if (diff < 0) {
+                                        badgeDiff = `<span style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; background:#fee2e2; color:#b91c1c;">⚠️ Kurang (${diff})</span>`;
+                                    } else if (diff > 0) {
+                                        badgeDiff = `<span style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; background:#fef3c7; color:#b45309;">⚡ Lebih (+${diff})</span>`;
+                                    }
+
                                     return `
                                     <tr>
-                                        <td style="padding:8px 12px; border-bottom:1px solid #f0f0f0;">${idx + 1}</td>
-                                        <td style="padding:8px 12px; border-bottom:1px solid #f0f0f0; font-weight:700;">${d[9]} - ${d[10]}</td>
-                                        <td style="padding:8px 12px; border-bottom:1px solid #f0f0f0;">${d[11]}</td>
-                                        <td style="padding:8px 12px; border-bottom:1px solid #f0f0f0;">${d[12] || '-'}</td>
-                                        <td style="padding:8px 12px; border-bottom:1px solid #f0f0f0; text-align:right; font-weight:bold; color:#4318ff;">${d[13]}</td>
-                                        <td style="padding:8px 12px; border-bottom:1px solid #f0f0f0;">${d[14] || '-'}</td>
+                                        <td style="padding:8px 10px; border-bottom:1px solid #f0f0f0; text-align:center;">${idx + 1}</td>
+                                        <td style="padding:8px 10px; border-bottom:1px solid #f0f0f0;">
+                                            <b style="color:#1e1b4b;">${d[9]}</b> - ${d[10]}
+                                            <div style="font-size:10.5px; color:#64748b;">Motif: <b>${d[12] || '-'}</b> | Ref SJ: <b style="color:#4318ff;">${refSj}</b></div>
+                                        </td>
+                                        <td style="padding:8px 10px; border-bottom:1px solid #f0f0f0;">${d[11]}</td>
+                                        <td style="padding:8px 10px; border-bottom:1px solid #f0f0f0; text-align:right; font-weight:700; color:#2b3674;">${Number(qDokumen).toLocaleString('id-ID')}</td>
+                                        <td style="padding:8px 10px; border-bottom:1px solid #f0f0f0; text-align:right; font-weight:800; color:#4318ff; background:#eff6ff;">${Number(qFisik).toLocaleString('id-ID')}</td>
+                                        <td style="padding:8px 10px; border-bottom:1px solid #f0f0f0; text-align:center;">${badgeDiff}</td>
+                                        <td style="padding:8px 10px; border-bottom:1px solid #f0f0f0; font-size:12px;">${d[14] || '-'}</td>
                                     </tr>
-                                `}).join('');
-                                
+                                `;}).join('');
+
+                                let totalDiffBadge = totalSelisih === 0 ? 
+                                    `<span style="color:#05cd99; font-weight:800;">Pas (0)</span>` : 
+                                    (totalSelisih < 0 ? `<span style="color:#ee5d50; font-weight:800;">Kurang (${totalSelisih})</span>` : `<span style="color:#d97706; font-weight:800;">Lebih (+${totalSelisih})</span>`);
+
                                 rincianDocTr += `
-                                    <tr style="background:#f8fafc; border-top:2px solid #e0e5f2;">
-                                        <td colspan="4" style="padding:10px 12px; text-align:right; font-weight:bold; color:#2b3674;">TOTAL QTY CEK :</td>
-                                        <td style="padding:10px 12px; text-align:right; font-weight:bold; color:#05cd99; font-size:14px;">${totalQty}</td>
+                                    <tr style="background:#f8fafc; border-top:2px solid #cbd5e1;">
+                                        <td colspan="3" style="padding:10px 12px; text-align:right; font-weight:800; color:#2b3674;">TOTAL KESELURUHAN :</td>
+                                        <td style="padding:10px 12px; text-align:right; font-weight:800; color:#2b3674; font-size:13.5px;">${totalQtyDokumen.toLocaleString('id-ID')}</td>
+                                        <td style="padding:10px 12px; text-align:right; font-weight:800; color:#4318ff; font-size:13.5px; background:#e0e5ff;">${totalQtyFisik.toLocaleString('id-ID')}</td>
+                                        <td style="padding:10px 12px; text-align:center;">${totalDiffBadge}</td>
                                         <td style="padding:10px 12px;"></td>
                                     </tr>
                                 `;
                             } else {
-                                rincianDocTr = `<tr><td colspan="6" style="text-align:center; padding:15px;">Tidak ada rincian.</td></tr>`;
+                                rincianDocTr = `<tr><td colspan="7" style="text-align:center; padding:20px;">Tidak ada rincian bahan baku pada dokumen ini.</td></tr>`;
                             }
                         } else {
-                            rincianDocTr = `<tr><td colspan="6" style="text-align:center; padding:15px; color:#ee5d50;">Tunggu sebentar, data detail sedang dimuat...</td></tr>`;
+                            rincianDocTr = `<tr><td colspan="7" style="text-align:center; padding:20px; color:#ee5d50;">Memuat data rincian bahan baku...</td></tr>`;
                         }
 
                         const topActions = document.getElementById('doc-header-action-wrapper');
@@ -5325,15 +5368,16 @@
                             <h4 style="margin-bottom:12px; color:#2b3674;">Rincian Pemeriksaan Bahan Baku</h4>
                             <div>
                                 <div id="scroll-wrapper" style="background:#fff; border-radius:2px; border:1px solid #e0e5f2; overflow-x:auto; width:100%;">
-                                    <table class="table-thin" style="width:100%; border-collapse: collapse; min-width: 800px;">
+                                    <table class="table-thin" style="width:100%; border-collapse: collapse; min-width: 850px;">
                                         <thead>
                                             <tr style="background:#f8fafc;">
-                                                <th style="padding:8px 12px; border-bottom:1px solid #e0e5f2;">No</th>
-                                                <th style="padding:8px 12px; border-bottom:1px solid #e0e5f2;">Kode - Nama Barang</th>
-                                                <th style="padding:8px 12px; border-bottom:1px solid #e0e5f2;">Kategori</th>
-                                                <th style="padding:8px 12px; border-bottom:1px solid #e0e5f2;">Motif</th>
-                                                <th style="padding:8px 12px; border-bottom:1px solid #e0e5f2; text-align:center;">Qty Cek</th>
-                                                <th style="padding:8px 12px; border-bottom:1px solid #e0e5f2;">Kondisi/Keterangan</th>
+                                                <th style="padding:8px 10px; width:40px; text-align:center;">No</th>
+                                                <th style="padding:8px 10px;">Kode - Nama Barang & Ref SJ Vendor</th>
+                                                <th style="padding:8px 10px; width:130px;">Kategori</th>
+                                                <th style="padding:8px 10px; width:110px; text-align:right;">Qty Dokumen</th>
+                                                <th style="padding:8px 10px; width:110px; text-align:right; color:#4318ff; background:#eff6ff;">Qty Fisik Cek</th>
+                                                <th style="padding:8px 10px; width:120px; text-align:center;">Status Selisih</th>
+                                                <th style="padding:8px 10px; width:180px;">Kondisi / Catatan</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -6394,53 +6438,339 @@
             datalist.innerHTML = unique.map(s => `<option value="${s}"></option>`).join('');
         }
 
+        // --- LOGIKA FORM PENGECEKAN BBK: BULAN BERJALAN, ANTI-CAMPUR PELANGGAN & SISTEM CENTANG ---
+        window.rawBbkOmLookupList = [];
+
+        async function loadBbkOmLookupOptions() {
+            const selectEl = document.getElementById('bbk-select-om');
+            const tbody = document.getElementById('tbody-bbk-instant-items');
+            if (!selectEl) return;
+
+            selectEl.innerHTML = '<option value="">⏳ Sedang memuat daftar OM bulan berjalan...</option>';
+            if (tbody) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding:35px;">
+                            <div class="cube-loader" style="transform:scale(0.75); margin-bottom:8px;">
+                                <div class="cube">
+                                    <div class="cube-face cube-face-front"></div><div class="cube-face cube-face-back"></div>
+                                    <div class="cube-face cube-face-right"></div><div class="cube-face cube-face-left"></div>
+                                    <div class="cube-face cube-face-top"></div><div class="cube-face cube-face-bottom"></div>
+                                </div>
+                            </div>
+                            <span style="color:#4318ff; font-weight:700; font-size:12.5px;">Memuat data OM aktif bulan berjalan...</span>
+                        </td>
+                    </tr>`;
+            }
+
+            let documents = [];
+
+            // 1. Ambil dari Server Backend
+            try {
+                const res = await panggilBackend('getBbkOmLookupData', {});
+                if (res && res.success && Array.isArray(res.documents)) {
+                    documents = res.documents;
+                }
+            } catch (err) {
+                console.warn("Backend BBK lookup tertahan, menggunakan data cache lokal:", err);
+            }
+
+            // 2. AUTO-FALLBACK LOKAL (Menggunakan kunci komposit No OM + Supplier + Unit & Filter Bulan Ini)
+            if (documents.length === 0 && window.rawSisaOmData && window.rawSisaOmData.length > 1) {
+                const actualRows = window.rawSisaOmData.slice(1);
+                const currentMonthPrefix = new Date().toISOString().slice(0, 7); // YYYY-MM
+                const localMap = new Map();
+
+                actualRows.forEach(r => {
+                    const noOm = String(r[1] || '').trim();
+                    if (!noOm) return;
+                    const tglOm = normalizeDateYMD(r[2]);
+                    if (!String(tglOm).startsWith(currentMonthPrefix)) return; // Hanya bulan berjalan
+
+                    const unitStr = String(r[0] || 'CV JHB 1').trim();
+                    const supplierStr = String(r[8] || '-').trim();
+                    // Kunci Komposit Unik: No OM + Supplier + Unit
+                    const docKey = `${noOm.toUpperCase()}___${supplierStr.toUpperCase()}___${unitStr.toUpperCase()}`;
+
+                    const qPesanan = parseFloat(r[9]) || 0;
+                    const qSisa = parseFloat(String(r[12] || '0').replace(/[^0-9.-]/g, '')) || 0;
+
+                    if (!localMap.has(docKey)) {
+                        localMap.set(docKey, {
+                            noOm: noOm,
+                            unit: unitStr,
+                            tglOm: tglOm || '-',
+                            supplier: supplierStr,
+                            isCurrentMonth: true,
+                            totalPesanan: 0,
+                            totalSudahDiterima: 0,
+                            totalSisaBelumDatang: 0,
+                            items: []
+                        });
+                    }
+
+                    const doc = localMap.get(docKey);
+                    const sudahDiterima = Math.max(0, qPesanan - qSisa);
+                    doc.totalPesanan += qPesanan;
+                    doc.totalSudahDiterima += sudahDiterima;
+                    doc.totalSisaBelumDatang += qSisa;
+
+                    // Pastikan item mencatat supplier-nya sendiri
+                    doc.items.push({
+                        kode: String(r[4] || '-').trim(),
+                        namaBarang: String(r[5] || '-').trim(),
+                        kategori: String(r[6] || '-').trim(),
+                        motif: String(r[7] || '-').trim(),
+                        supplier: supplierStr,
+                        qtyDokumen: qPesanan,
+                        sudahDiterima: sudahDiterima,
+                        sisaBelumDatang: qSisa
+                    });
+                });
+
+                documents = Array.from(localMap.values()).filter(d => d.totalSisaBelumDatang > 0);
+                documents.sort((a, b) => String(b.tglOm).localeCompare(String(a.tglOm)));
+            }
+
+            // Pastikan hanya OM bulan berjalan dan yang belum selesai cek yang disimpan
+            const currentMonthPrefix = new Date().toISOString().slice(0, 7);
+            window.rawBbkOmLookupList = documents.filter(d => !d.isComplete && d.totalSisaBelumDatang > 0 && String(d.tglOm || '').startsWith(currentMonthPrefix));
+
+            populateBbkSupplierDropdown();
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:35px; color:#8f9bba;">Silakan pilih Pelanggan dan No. OM di atas untuk menampilkan rincian barang.</td></tr>';
+            }
+        }
+
+        // --- POPULATE DROPDOWN PELANGGAN DAN OM HANYA YANG BELUM SELESAI ---
+        function populateBbkSupplierDropdown() {
+            const supSelect = document.getElementById('bbk-select-supplier');
+            const omSelect = document.getElementById('bbk-select-om');
+            if (!supSelect) return;
+
+            // Saring HANYA dokumen yang belum selesai dicek (sisa > 0)
+            const incompleteDocs = (window.rawBbkOmLookupList || []).filter(d => !d.isComplete && d.totalSisaBelumDatang > 0);
+            
+            // Ambil daftar unik supplier
+            const suppliers = [...new Set(incompleteDocs.map(d => String(d.supplier || '').trim()).filter(Boolean))].sort();
+
+            supSelect.innerHTML = '<option value="">-- Pilih Pelanggan / Supplier --</option>';
+            suppliers.forEach(s => {
+                supSelect.innerHTML += `<option value="${s}">${s}</option>`;
+            });
+
+            if (omSelect) {
+                omSelect.innerHTML = '<option value="">-- Pilih Pelanggan Terlebih Dahulu --</option>';
+                omSelect.style.borderColor = '#cbd5e1';
+            }
+        }
+
+        function onSelectBbkSupplier(selectedSupplier) {
+            const omSelect = document.getElementById('bbk-select-om');
+            if (!omSelect) return;
+
+            // Bersihkan tabel rincian jika supplier diganti
+            onSelectBbkOmDoc('');
+
+            if (!selectedSupplier) {
+                omSelect.innerHTML = '<option value="">-- Pilih Pelanggan Terlebih Dahulu --</option>';
+                omSelect.style.borderColor = '#cbd5e1';
+                return;
+            }
+
+            // Saring OM milik supplier ini yang BENAR-BENAR belum selesai cek
+            const cleanSup = selectedSupplier.trim().toUpperCase();
+            const matchingDocs = (window.rawBbkOmLookupList || []).filter(d => 
+                !d.isComplete && 
+                d.totalSisaBelumDatang > 0 && 
+                String(d.supplier || '').trim().toUpperCase() === cleanSup
+            );
+
+            omSelect.innerHTML = '<option value="">-- Pilih No. OM Masuk --</option>';
+            omSelect.style.borderColor = '#4318ff';
+
+            if (matchingDocs.length === 0) {
+                omSelect.innerHTML = '<option value="">Semua OM pelanggan ini sudah selesai cek ✅</option>';
+                return;
+            }
+
+            matchingDocs.forEach(doc => {
+                const originalIdx = window.rawBbkOmLookupList.indexOf(doc);
+                let badgeText = doc.isPartial ? ` [BERTAHAP - Sisa: ${doc.totalSisaBelumDatang.toLocaleString('id-ID')} Pcs]` : ` [Sisa: ${doc.totalSisaBelumDatang.toLocaleString('id-ID')} Pcs]`;
+
+                const opt = document.createElement('option');
+                opt.value = originalIdx;
+                opt.textContent = `${doc.noOm} (${doc.unit})${badgeText}`;
+                if (doc.isPartial) {
+                    opt.style.color = "#d97706";
+                    opt.style.fontWeight = "bold";
+                }
+                omSelect.appendChild(opt);
+            });
+        }
+
+        function onSelectBbkOmDoc(selectedIdx) {
+            const tbody = document.getElementById('tbody-bbk-instant-items');
+            const chkAll = document.getElementById('bbk-check-all');
+            if (chkAll) chkAll.checked = false;
+
+            if (selectedIdx === "" || !window.rawBbkOmLookupList) {
+                if (tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:35px; color:#8f9bba;">Silakan pilih No. OM di atas untuk menampilkan rincian barang.</td></tr>';
+                document.getElementById('bbk-info-unit').textContent = "-";
+                document.getElementById('bbk-info-supplier').textContent = "-";
+                document.getElementById('bbk-info-tgl').textContent = "-";
+                document.getElementById('bbk-info-operator').textContent = "-";
+                updateBbkCheckedCounter();
+                return;
+            }
+
+            const doc = window.rawBbkOmLookupList[parseInt(selectedIdx, 10)];
+            if (!doc) return;
+
+            // KUNCI PENGAMAN LAPIS KE-2: Saring hanya barang milik Supplier yang dipilih!
+            const targetSupplier = String(doc.supplier || '').trim().toUpperCase();
+            const filteredItems = (doc.items || []).filter(it => {
+                const itemSup = String(it.supplier || doc.supplier || '').trim().toUpperCase();
+                return itemSup === targetSupplier;
+            });
+
+            document.getElementById('btn-submit-bbk-instant').disabled = false;
+            document.getElementById('btn-submit-bbk-instant').style.opacity = '1';
+            window.currentEditingBbkNo = null;
+            document.getElementById('btn-submit-bbk-instant').textContent = "Simpan Hasil Pengecekan \u2192";
+
+            // Isi Header Informasi
+            const todayStr = new Date().toISOString().slice(0, 10);
+            document.getElementById('bbk-info-unit').textContent = doc.unit || "CV JHB 1";
+            document.getElementById('bbk-info-supplier').textContent = doc.supplier || "-";
+            document.getElementById('bbk-info-tgl').textContent = todayStr;
+            document.getElementById('bbk-info-operator').textContent = window.currentUserName || "Operator";
+            document.getElementById('bbk-ref-sj-fisik').value = "";
+
+            // Render Rincian Barang (Hanya yang suppliernya cocok 100%)
+            tbody.innerHTML = '';
+            filteredItems.forEach((it, idx) => {
+                const tr = document.createElement('tr');
+                const cleanMotif = (it.motif && it.motif !== '-') ? ` - ${it.motif}` : '';
+                const namaLengkap = `<b style="color:#1e1b4b;">${it.kode}</b> - ${it.namaBarang}${cleanMotif}`;
+
+                const defaultQtyDatang = it.sisaBelumDatang;
+                const isItemStillRemaining = defaultQtyDatang > 0;
+
+                if (!isItemStillRemaining) {
+                    tr.style.opacity = '0.55';
+                    tr.style.background = '#f8fafc';
+                }
+
+                // Awalnya seluruh baris dibuat UNCHECKED sesuai permintaan
+                tr.innerHTML = `
+                    <td style="text-align:center;">
+                        <input type="checkbox" class="chk-lg bbk-item-checkbox" onchange="updateBbkCheckedCounter()">
+                    </td>
+                    <td style="text-align:center;">${idx + 1}</td>
+                    <td style="font-size:12.5px; line-height:1.3;">
+                        ${namaLengkap}
+                        ${it.sudahDiterima > 0 ? `<div style="font-size:10.5px; color:#d97706; font-weight:700;">Telah diterima sebelumnya: ${it.sudahDiterima.toLocaleString('id-ID')} Pcs</div>` : ''}
+                        <input type="hidden" class="bbk-item-kode" value="${it.kode}">
+                        <input type="hidden" class="bbk-item-nama" value="${it.namaBarang}">
+                        <input type="hidden" class="bbk-item-kategori" value="${it.kategori || '-'}">
+                        <input type="hidden" class="bbk-item-motif" value="${it.motif || '-'}">
+                    </td>
+                    <td style="text-align:right; font-weight:800; font-size:13px;">
+                        ${Number(it.qtyDokumen).toLocaleString('id-ID')}
+                        <input type="hidden" class="bbk-item-qty-dok" value="${it.qtyDokumen}">
+                        <input type="hidden" class="bbk-item-sisa-dok" value="${it.sisaBelumDatang}">
+                    </td>
+                    <td style="text-align:right; background:#eff6ff;">
+                        <!-- Auto-centang aktif saat user mengetik / mengubah Qty Fisik -->
+                        <input type="number" class="form-control bbk-item-qty-fisik" style="height:36px; text-align:right; font-weight:800; font-size:14px; color:#4318ff;" value="${defaultQtyDatang}" min="0" oninput="calculateBbkRowDiff(this); autoCheckBbkRow(this);" onkeydown="if(event.key==='Enter'){event.preventDefault(); focusNextBbkQty(this);}">
+                    </td>
+                    <td style="text-align:center;" class="bbk-item-diff-badge">
+                        ${defaultQtyDatang === it.qtyDokumen ? 
+                            `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px; background:#ebfcf6; color:#05cd99;">✅ Sesuai (0)</span>` : 
+                            (defaultQtyDatang > 0 ? `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (${defaultQtyDatang})</span>` : `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px; background:#f1f5f9; color:#64748b;">Selesai</span>`)}
+                    </td>
+                    <td>
+                        <input type="text" class="form-control bbk-item-ket" value="" placeholder="Ketik kondisi/catatan..." style="height:36px; font-size:12px; text-transform:uppercase;">
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateBbkCheckedCounter();
+        }
+
+        function toggleBbkCheckAll(masterChk) {
+            document.querySelectorAll('#tbody-bbk-instant-items .bbk-item-checkbox').forEach(chk => {
+                chk.checked = masterChk.checked;
+            });
+            updateBbkCheckedCounter();
+        }
+
+        function autoCheckBbkRow(inputEl) {
+            const tr = inputEl.closest('tr');
+            if (!tr) return;
+            const chk = tr.querySelector('.bbk-item-checkbox');
+            if (chk && !chk.checked) {
+                chk.checked = true; // Otomatis centang saat user mengubah Qty
+                updateBbkCheckedCounter();
+            }
+        }
+
+        function updateBbkCheckedCounter() {
+            const allChks = document.querySelectorAll('#tbody-bbk-instant-items .bbk-item-checkbox');
+            const checkedChks = document.querySelectorAll('#tbody-bbk-instant-items .bbk-item-checkbox:checked');
+            const counterEl = document.getElementById('bbk-checked-counter');
+            if (counterEl) {
+                counterEl.textContent = `${checkedChks.length} / ${allChks.length} Item Dicentang`;
+            }
+            const masterChk = document.getElementById('bbk-check-all');
+            if (masterChk) {
+                masterChk.checked = (allChks.length > 0 && checkedChks.length === allChks.length);
+            }
+        }
+
+        function calculateBbkRowDiff(inputEl) {
+            const tr = inputEl.closest('tr');
+            if (!tr) return;
+            const qSisa = parseFloat(tr.querySelector('.bbk-item-sisa-dok')?.value) || 0;
+            const qFisik = parseFloat(inputEl.value) || 0;
+            const diff = qFisik - qSisa;
+
+            const badgeTd = tr.querySelector('.bbk-item-diff-badge');
+            if (!badgeTd) return;
+
+            if (diff === 0) {
+                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px; background:#ebfcf6; color:#05cd99;">✅ Pas Sisa (${qFisik})</span>`;
+            } else if (diff < 0) {
+                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px; background:#fee2e2; color:#b91c1c;">⚠️ Kurang (${diff})</span>`;
+            } else {
+                badgeTd.innerHTML = `<span style="font-size:11px; font-weight:700; padding:3px 8px; border-radius:3px; background:#fef3c7; color:#b45309;">⚡ Lebih (+${diff})</span>`;
+            }
+        }
+
+        function focusNextBbkQty(currentInput) {
+            const tr = currentInput.closest('tr');
+            const nextTr = tr ? tr.nextElementSibling : null;
+            if (nextTr) {
+                const nextInp = nextTr.querySelector('.bbk-item-qty-fisik');
+                if (nextInp) { nextInp.focus(); nextInp.select(); }
+            }
+        }
+
         function clearBbkForm() {
             window.currentEditingBbkNo = null;
             window.currentEditingBbk = null;
             window.currentEditingBbkDetails = null;
-            document.querySelectorAll('#view-input-bbk input, #view-input-bbk select').forEach(el => {
-                if(el.type !== 'date') el.value = '';
-            });
-            const today = new Date().toISOString().slice(0, 10);
-            const dateEl = document.getElementById('bbk-date');
-            if(dateEl) dateEl.value = today;
 
-            const roleLower = (window.currentUserRole || "").toLowerCase();
-            const privilegedRoles = ['author', 'supervisor', 'ppic'];
-
-            const unitEl = document.getElementById('bbk-unit');
-            if(unitEl) {
-                unitEl.value = privilegedRoles.includes(roleLower) ? "" : (window.currentUserUnit || "");
-                unitEl.disabled = !privilegedRoles.includes(roleLower); // Kunci area kerja
-            }
-
-            const opEl = document.getElementById('bbk-operator');
-            if(opEl) {
-                opEl.value = window.currentUserName || "";
-                opEl.disabled = (roleLower !== 'author'); // Kunci operator (Hanya author yg bisa ganti)
-            }
-            
-            const ketHeaderEl = document.getElementById('bbk-ket-header');
-            if(ketHeaderEl) ketHeaderEl.value = "";
-
-            populateBbkSupplierDropdown();
-
-            const container = document.getElementById('dynamic-bbk-rows-container');
-            if(container) {
-                container.innerHTML = `
-                    <div class="bbk-row-item" style="display: grid; grid-template-columns: 3fr 1fr 2fr 40px; gap: 8px; align-items: start; margin-bottom: 5px;">
-                        <div class="form-group" style="position: relative; margin-bottom:0;">
-                            <input type="text" class="form-control bbk-barang-search" placeholder="Ketik kode / nama barang..." autocomplete="off" onfocus="handleBbkInput(this, true)" onclick="handleBbkInput(this, true)" oninput="debouncedHandleBbkInput(this)" onkeydown="navigateSuggestions(event, this)" style="margin-top:0; padding:10px;">
-                            <div class="bbk-barang-suggestions" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #e0e5f2; border-radius: 2px; max-height: 200px; overflow-y: auto; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 4px;"></div>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;"><input type="text" inputmode="numeric" class="form-control bbk-qty-val" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="0" style="margin-top:0; padding:10px;"></div>
-                        <div class="form-group" style="margin-bottom:0;"><input type="text" class="form-control bbk-ket-val" oninput="this.value = this.value.toUpperCase()" placeholder="KONDISI BAIK / SESUAI..." style="margin-top:0; padding:10px;"></div>
-                        <button type="button" onclick="removeBbkRow(this)" style="background: #fce8e8; color: #ee5d50; border: none; border-radius: 2px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center;" title="Hapus Baris">
-                            <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                        </button>
-                    </div>
-                `;
-            }
+            const supSelect = document.getElementById('bbk-select-supplier');
+            if (supSelect) supSelect.value = '';
+            const selectOm = document.getElementById('bbk-select-om');
+            if (selectOm) selectOm.value = '';
+            document.getElementById('bbk-ref-sj-fisik').value = '';
+            document.getElementById('bbk-ket-header').value = '';
+            onSelectBbkOmDoc('');
+            loadBbkOmLookupOptions();
         }
 
         function confirmClearBbkForm() {
@@ -6544,53 +6874,70 @@
         }
 
         async function saveBbkData() {
-            const unit = document.getElementById('bbk-unit').value || window.currentUserUnit;
-            const tanggal = document.getElementById('bbk-date').value;
-            const pekerjaan = document.getElementById('bbk-pek').value;
-            const operator = document.getElementById('bbk-operator').value.trim();
-            const shift = document.getElementById('bbk-shift').value;
-            const supplier = document.getElementById('bbk-supplier').value.trim();
-            const refDokumen = document.getElementById('bbk-ref').value.trim();
-            const refOm = document.getElementById('bbk-ref-om').value.trim();
-            const ketHeader = document.getElementById('bbk-ket-header').value.trim();
+            const selectOmEl = document.getElementById('bbk-select-om');
+            const selectedIdx = selectOmEl ? selectOmEl.value : '';
 
-            if(!unit || !tanggal || !pekerjaan || !operator || !shift || !supplier || !refDokumen) {
-                return showDialog("Mohon lengkapi Unit, Tanggal, Pekerjaan, Operator, Shift, Supplier, dan No. SJ!", "warning");
+            if (selectedIdx === '') {
+                return showDialog("Silakan pilih No. OM / Dokumen Masuk terlebih dahulu!", "warning");
             }
 
-            let items = [];
-            let partialRow = false;
-            
-            let duplicateMsg = null;
-            let seenBarang = new Set();
-            
-            document.querySelectorAll('.bbk-row-item').forEach(row => {
-                const barang = row.querySelector('.bbk-barang-search').value.trim();
-                const qty = row.querySelector('.bbk-qty-val').value.trim();
-                const ket = row.querySelector('.bbk-ket-val').value.trim();
-                
-                if (barang || qty) {
-                    if (!barang || !qty || parseFloat(qty) <= 0) {
-                        partialRow = true;
-                    } else {
-                        if (seenBarang.has(barang.toUpperCase()) && !duplicateMsg) {
-                            duplicateMsg = `Terdapat input ganda untuk item bahan baku:<br><b style="color:#2b3674;">${barang}</b><br>Silakan gabungkan Qty pada baris yang sama.`;
-                        }
-                        seenBarang.add(barang.toUpperCase());
-                        items.push({ barang, qty, keterangan: ket || 'BAIK' });
-                    }
-                }
+            const doc = window.rawBbkOmLookupList[parseInt(selectedIdx, 10)];
+            if (!doc) return showDialog("Dokumen OM tidak valid!", "warning");
+
+            if (doc.isAlreadyChecked) {
+                return showDialog(`Dokumen No. OM <b>${doc.noOm}</b> sudah pernah diinput sebelumnya!<br>Pencegahan double input aktif.`, "warning");
+            }
+
+            const rows = document.querySelectorAll('#tbody-bbk-instant-items tr');
+            if (rows.length === 0) {
+                return showDialog("Tidak ada rincian barang untuk disimpan!", "warning");
+            }
+
+            // VALIDASI WAJIB: No. Surat Jalan Vendor / SJ Fisik tidak boleh kosong
+            const refDokumenInput = document.getElementById('bbk-ref-sj-fisik')?.value.trim();
+            if (!refDokumenInput) {
+                document.getElementById('bbk-ref-sj-fisik').focus();
+                document.getElementById('bbk-ref-sj-fisik').style.borderColor = '#ee5d50';
+                return showDialog("<b>No. Surat Jalan Vendor / SJ Fisik</b> wajib diisi!", "warning");
+            }
+            document.getElementById('bbk-ref-sj-fisik').style.borderColor = '#e0e5f2';
+
+            const unit = doc.unit || window.currentUserUnit || "CV JHB 1";
+            const tanggal = new Date().toISOString().slice(0, 10);
+            const pekerjaan = "Bahan Baku Masuk";
+            const operator = window.currentUserName || "Operator";
+            const shift = document.getElementById('bbk-shift')?.value || "Shift 1";
+            const supplier = doc.supplier || "-";
+            const refOm = doc.noOm || "-";
+            const refDokumen = refDokumenInput;
+            const ketHeader = document.getElementById('bbk-ket-header')?.value.trim() || "-";
+
+            const items = [];
+            rows.forEach(tr => {
+                const chk = tr.querySelector('.bbk-item-checkbox');
+                // HANYA SIMPAN BARIS YANG DICENTANG
+                if (!chk || !chk.checked) return;
+
+                const kode = tr.querySelector('.bbk-item-kode')?.value || '-';
+                const nama = tr.querySelector('.bbk-item-nama')?.value || '-';
+                const motif = tr.querySelector('.bbk-item-motif')?.value || '-';
+                const qSisa = parseFloat(tr.querySelector('.bbk-item-sisa-dok')?.value) || parseFloat(tr.querySelector('.bbk-item-qty-dok')?.value) || 0;
+                const qFisik = parseFloat(tr.querySelector('.bbk-item-qty-fisik')?.value) || 0;
+                const ket = tr.querySelector('.bbk-item-ket')?.value.trim() || '';
+
+                const diff = qFisik - qSisa;
+                const ketDiff = diff !== 0 ? `[Selisih: ${diff > 0 ? '+' : ''}${diff}]` : '';
+                const finalKet = [ket, ketDiff].filter(Boolean).join(' ') || '-';
+
+                items.push({
+                    barang: `${kode} - ${nama} - ${motif}`,
+                    qty: qFisik,
+                    keterangan: finalKet
+                });
             });
 
-            if (duplicateMsg) {
-                return showDialog(duplicateMsg, "warning");
-            }
-
             if (items.length === 0) {
-                return showDialog("Harus ada minimal 1 baris bahan baku lengkap dengan Qty > 0!", "warning");
-            }
-            if (partialRow) {
-                return showDialog("Ada baris bahan baku yang belum lengkap. Silakan lengkapi atau hapus baris kosong!", "warning");
+                return showDialog("Pilih / centang minimal 1 baris barang yang akan disimpan!", "warning");
             }
 
             const payload = { 
@@ -6600,24 +6947,24 @@
                 userName: window.currentUserName || ""
             };
 
-            // 1. Langsung Munculkan Animasi Centang Hijau
-            showQuickSuccess("Data BBK Tersimpan!");
+            // 1. Tampilkan Animasi Centang Cepat
+            showQuickSuccess("Pemeriksaan BBK Tersimpan!");
 
-            // 2. Langsung Tutup & Pindah Halaman
+            // 2. Tutup & Pindah Halaman Langsung
             clearBbkForm();
             switchView('buku-pengecekan');
 
-            // 3. Simpan di Latar Belakang
+            // 3. Simpan ke Spreadsheet di Latar Belakang
             panggilBackend('saveBbkToSheet', payload)
                 .then(res => {
-                    if(res && res.success) {
+                    if (res && res.success) {
                         loadBbkGlobalData();
                     } else {
                         showDialog("Gagal simpan BBK: " + (res ? res.message : 'Error server'), "warning");
                     }
                 })
                 .catch(err => {
-                    showDialog("Koneksi gagal saat simpan BBK: " + err.message, "warning");
+                    showDialog("Koneksi gagal: " + err.message, "warning");
                 });
         }
 
@@ -8598,7 +8945,7 @@
             };
 
             if (forceLogout) {
-                showDialog("Sesi Anda telah habis karena tidak ada aktivitas (1 Jam). Anda Otomatis dikeluarkan.", "warning", executeLogout);
+                showDialog("Sesi Anda telah habis karena tidak ada aktivitas.", "warning", executeLogout);
             } else {
                 showDialog("Apakah Anda yakin ingin keluar?", "confirm", executeLogout);
             }
@@ -10047,6 +10394,47 @@
             selectEl.value = curVal;
         }
 
+        // --- NAVIGASI CEPAT KLIK BOX STAT MENUJU RINCIAN OM ---
+        window.tempRincianStatusTarget = null;
+
+        function navigateOmStatToRincian(filterType) {
+            openRincianOmPage();
+
+            const chkUnfinish = document.getElementById('filter-rincianom-unfinish');
+            const searchInp = document.getElementById('filter-rincianom-search');
+            if (searchInp) searchInp.value = '';
+
+            if (filterType === 'sisa') {
+                // Klik Box Sisa OM atau Qty Sisa -> Centang Belum Terselesaikan
+                if (chkUnfinish) chkUnfinish.checked = true;
+                window.tempRincianStatusTarget = null;
+            } else if (filterType === 'selesai') {
+                // Klik Box OM Terselesaikan -> Hapus Centang, Tampilkan Selesai
+                if (chkUnfinish) chkUnfinish.checked = false;
+                window.tempRincianStatusTarget = 'selesai';
+            } else {
+                // Klik Total OM -> Tampilkan Semua
+                if (chkUnfinish) chkUnfinish.checked = false;
+                window.tempRincianStatusTarget = null;
+            }
+
+            switchView('rincian-om');
+            filterRincianOmData();
+        }
+
+        function navigateOmSupplierToRincian(supplierName) {
+            openRincianOmPage();
+            const supSelect = document.getElementById('filter-rincianom-supplier');
+            if (supSelect) supSelect.value = supplierName;
+            
+            const chkUnfinish = document.getElementById('filter-rincianom-unfinish');
+            if (chkUnfinish) chkUnfinish.checked = false;
+            window.tempRincianStatusTarget = null;
+
+            switchView('rincian-om');
+            filterRincianOmData();
+        }
+
         function filterRincianOmData() {
             if (!window.rawSisaOmData || window.rawSisaOmData.length <= 1) {
                 renderRincianOmTable([]);
@@ -10085,15 +10473,18 @@
                     row.some(cell => String(cell || '').toLowerCase().includes(kw))
                 );
 
-                // 5. Filter Checkbox Belum Terselesaikan
-                if (onlyUnfinished) {
-                    const qPesanan = parseFloat(String(row[9] || '0').replace(/[^0-9.-]/g, '')) || 0;
-                    const qRealisasi = parseFloat(String(row[10] || '0').replace(/[^0-9.-]/g, '')) || 0;
-                    const qSisa = parseFloat(String(row[12] || '0').replace(/[^0-9.-]/g, '')) || 0;
-                    const statusStr = String(row[13] || '').toLowerCase().trim();
+                // 5. Filter Status (Belum Terselesaikan / Selesai / Semua)
+                const qPesanan = parseFloat(String(row[9] || '0').replace(/[^0-9.-]/g, '')) || 0;
+                const qRealisasi = parseFloat(String(row[10] || '0').replace(/[^0-9.-]/g, '')) || 0;
+                const qSisa = parseFloat(String(row[12] || '0').replace(/[^0-9.-]/g, '')) || 0;
+                const statusStr = String(row[13] || '').toLowerCase().trim();
+                const isSelesai = (qSisa <= 0 && (qPesanan > 0 || qRealisasi > 0)) || (qPesanan > 0 && qRealisasi >= qPesanan) || (statusStr.includes('selesai') && !statusStr.includes('belum'));
 
-                    const isSelesai = (qSisa <= 0 && qPesanan > 0) || (qRealisasi >= qPesanan && qPesanan > 0) || (statusStr.includes('selesai') && !statusStr.includes('belum'));
-                    if (isSelesai) return false;
+                if (onlyUnfinished && isSelesai) {
+                    return false;
+                }
+                if (window.tempRincianStatusTarget === 'selesai' && !isSelesai) {
+                    return false;
                 }
 
                 return matchUnit && matchSupplier && matchDate && matchSearch;
@@ -10331,16 +10722,19 @@
                     gOm.hasIncompleteItem = true;
                 }
 
-                // 2. Akumulasi Pivot Per Supplier
+                // 2. Akumulasi Pivot Per Supplier (Beserta Unit)
                 if (!supplierPivot[supplier]) {
                     supplierPivot[supplier] = {
                         omMap: new Map(),
+                        units: new Set(),
                         totQty: 0,
                         realisasiQty: 0,
                         sisaQty: 0
                     };
                 }
                 const sp = supplierPivot[supplier];
+                const rowUnitClean = String(row[0] || '').trim().toUpperCase();
+                if (rowUnitClean) sp.units.add(rowUnitClean);
                 sp.totQty += qPesanan;
                 sp.realisasiQty += qRealisasi;
                 sp.sisaQty += qSisa;
@@ -10413,12 +10807,20 @@
                         }
                     });
 
+                    const unitBadgesHtml = Array.from(data.units || []).sort().map(u => {
+                        let bg = '#e0e5ff', col = '#4318ff';
+                        if (u.includes('2')) { bg = '#ebfcf6'; col = '#05cd99'; }
+                        else if (u.includes('5')) { bg = '#fef3c7'; col = '#d97706'; }
+                        return `<span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:3px; background:${bg}; color:${col}; border:1px solid rgba(0,0,0,0.05); white-space:nowrap;">${u}</span>`;
+                    }).join('');
+
                     const cardHtml = `
-                        <div class="card" style="padding: 16px; border: 1px solid #e0e5f2; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); background: #ffffff;">
-                            <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 10px;">
+                        <div class="card card-living-glossy" style="padding: 16px; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; cursor:pointer;" onclick="navigateOmSupplierToRincian('${supName.replace(/'/g, "\\'")}')" title="Klik untuk melihat rincian OM khusus ${supName}">
+                            <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                                 <b style="font-size: 14.5px; color: #1e1b4b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;" title="${supName}">
                                     ${supName}
                                 </b>
+                                <div style="display:flex; gap:4px; flex-shrink:0;">${unitBadgesHtml}</div>
                             </div>
                             <!-- Baris 1: Rincian Dokumen OM -->
                             <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 8px; background: #f8fafc; padding: 6px 10px; border-radius: 4px; border: 1px solid #f1f5f9;">
@@ -12452,8 +12854,8 @@
           renderPaginationButtons('posisiBarang', 'pagination-posisi', renderPosisiBarangTable);
       }
 
-      // --- LOGIKA WIDGET SISA OM BULAN BERJALAN DI DASHBOARD UTAMA ---
-      function renderDashboardSisaOm() {
+      // --- LOGIKA WIDGET SISA OM BULAN BERJALAN DI DASHBOARD UTAMA (DENGAN FORCE REFRESH & ANIMASI LOADING) ---
+      function renderDashboardSisaOm(forceRefresh = false) {
           const container = document.getElementById('dash-supplier-pivot-cards');
           const labelPeriod = document.getElementById('dash-om-period-label');
           if (!container) return;
@@ -12465,6 +12867,20 @@
               const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
               labelPeriod.textContent = `Periode: ${monthNames[now.getMonth()]} ${now.getFullYear()}`;
           }
+
+          const showLoadingAnim = () => {
+              container.innerHTML = `
+                  <div style="grid-column: 1 / -1; text-align:center; padding: 24px;">
+                      <div class="cube-loader" style="transform:scale(0.75); margin-bottom:8px;">
+                          <div class="cube">
+                              <div class="cube-face cube-face-front"></div><div class="cube-face cube-face-back"></div>
+                              <div class="cube-face cube-face-right"></div><div class="cube-face cube-face-left"></div>
+                              <div class="cube-face cube-face-top"></div><div class="cube-face cube-face-bottom"></div>
+                          </div>
+                      </div>
+                      <span style="color:#4318ff; font-size:12.5px; font-weight:700;">Memperbarui data Sisa OM dari server...</span>
+                  </div>`;
+          };
 
           const executeRender = (rows) => {
               if (!rows || rows.length <= 1) {
@@ -12508,12 +12924,15 @@
                   if (!supplierPivot[supplier]) {
                       supplierPivot[supplier] = {
                           omMap: new Map(),
+                          units: new Set(),
                           totQty: 0,
                           realisasiQty: 0,
                           sisaQty: 0
                       };
                   }
                   const sp = supplierPivot[supplier];
+                  const rowUnitClean = String(row[0] || '').trim().toUpperCase();
+                  if (rowUnitClean) sp.units.add(rowUnitClean);
                   sp.totQty += qPesanan;
                   sp.realisasiQty += qRealisasi;
                   sp.sisaQty += qSisa;
@@ -12543,12 +12962,20 @@
                       else sisaOmSup++;
                   });
 
+                  const unitBadgesHtml = Array.from(data.units || []).sort().map(u => {
+                      let bg = '#e0e5ff', col = '#4318ff';
+                      if (u.includes('2')) { bg = '#ebfcf6'; col = '#05cd99'; }
+                      else if (u.includes('5')) { bg = '#fef3c7'; col = '#d97706'; }
+                      return `<span style="font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:3px; background:${bg}; color:${col}; white-space:nowrap;">${u}</span>`;
+                  }).join('');
+
                   const cardHtml = `
-                      <div class="card" style="padding: 14px; border: 1px solid #cbd5e1; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); background: #ffffff;">
-                          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px; margin-bottom: 8px;">
+                      <div class="card card-living-glossy" style="padding: 14px; border: 1px solid #cbd5e1; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); background: #ffffff; cursor:pointer;" onclick="navigateOmSupplierToRincian('${supName.replace(/'/g, "\\'")}')">
+                          <div style="border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px; margin-bottom: 8px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                               <b style="font-size: 13.5px; color: #1e1b4b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;" title="${supName}">
                                   ${supName}
                               </b>
+                              <div style="display:flex; gap:4px; flex-shrink:0;">${unitBadgesHtml}</div>
                           </div>
                           <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 6px; background: #f8fafc; padding: 5px 8px; border-radius: 3px; border: 1px solid #f1f5f9;">
                               <span>Total: <b>${totOmSup}</b></span>
@@ -12566,9 +12993,10 @@
               });
           };
 
-          if (window.rawSisaOmData && window.rawSisaOmData.length > 0) {
+          if (!forceRefresh && window.rawSisaOmData && window.rawSisaOmData.length > 0) {
               executeRender(window.rawSisaOmData);
           } else {
+              showLoadingAnim();
               panggilBackend('getSisaOmData', {})
                   .then(data => {
                       window.rawSisaOmData = data || [];
