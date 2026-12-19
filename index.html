@@ -14,14 +14,15 @@
     <style>
         /* CSS Reset & Global Styles */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Gothic A1', sans-serif; }
-        body { background-color: #f4f7fe; color: #2b3674; display: flex; height: 100vh; overflow: hidden; position: relative; }
+        /* Warna teks dibuat hitam solid / charcoal tajam agar kontras di proyektor */
+        body { background-color: #f4f7fe; color: #0f172a; display: flex; height: 100vh; overflow: hidden; position: relative; }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius:6px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius:6px; }
 
-        .text-primary { color: #0d0d0d; }
-        .text-secondary { color: #2b3674; }
-        .text-muted { color: #8f9bba; }
+        .text-primary { color: #000000; }
+        .text-secondary { color: #0f172a; }
+        .text-muted { color: #475569; } /* Sebelumnya #8f9bba (terlalu pudar di proyektor) */
         .text-success { color: #05cd99; }
         .text-danger { color: #ee5d50; }
         .font-bold { font-weight: 400; }
@@ -195,64 +196,65 @@
             color: #0f172a !important;
             font-weight: 800 !important;
         }
+        /* PADDING TEPAT & COMPACT: Menghemat ruang vertikal dan minim scrolling */
         .table-thin th, .table-thin td { 
-            padding: 9px 12px; 
+            padding: 5px 8px !important; /* Diciutkan dari 9px 12px */
             text-align: left; 
-            border-bottom: 1px solid #e2e8f0; /* Garis antar baris lebih bersih & tegas */
-            border-right: 1px solid #f1f5f9; /* Garis vertikal halus */
+            border-bottom: 1px solid #cbd5e1; 
+            border-right: 1px solid #f1f5f9; 
             white-space: nowrap;
+            color: #0f172a; /* Hitam tegas tanpa bold */
+            font-size: 12px;
+            line-height: 1.25;
         }
         .table-thin th:last-child, .table-thin td:last-child {
             border-right: none;
         }
         .table-thin th { 
             font-weight: 700; 
-            color: #0f172a; 
+            color: #000000; 
             text-transform: uppercase; 
-            font-size: 11px; 
-            letter-spacing: 0.5px;
-            background-color: #f8fafc; 
-            box-shadow: inset 0 -2px 0 #94a3b8; /* Garis bawah header lebih tajam */
+            font-size: 10.5px; 
+            letter-spacing: 0.3px;
+            background-color: #f1f5f9; 
+            box-shadow: inset 0 -2px 0 #64748b; 
             border-bottom: none; 
             position: sticky;
             top: 0;
             z-index: 20;
             background-clip: padding-box;
         }
-        /* Kunci tinggi baris pertama pada tabel double header */
         .table-thin thead tr.header-group th {
             text-align: center;
             border-bottom: 1px solid #cbd5e1;
             border-right: 1px solid #cbd5e1;
-            color: #475569;
+            color: #000000;
             font-weight: 800;
-            background: #f1f5f9;
+            background: #e2e8f0;
             box-shadow: none;
-            padding: 8px 14px;
-            height: 34px;
+            padding: 5px 8px !important;
+            height: 28px;
         }
-        /* Penanganan khusus baris kedua pada tabel double header (Seperti di Master Barang) */
         .table-thin thead tr:nth-child(2) th {
-            top: 34px;
+            top: 28px;
             z-index: 19;
-            box-shadow: inset 0 -2px 0 #94a3b8;
+            box-shadow: inset 0 -2px 0 #64748b;
         }
         .table-thin thead tr.header-group th:last-child { border-right: none; }
         
-        /* Zebra-striping & Sharp Hover Highlight */
         .table-thin tbody tr:nth-child(even) { 
-            background-color: #fafbfc; 
+            background-color: #f8fafc; 
         }
         .table-thin tbody tr {
-            transition: all 0.15s ease-in-out;
+            transition: all 0.12s ease-in-out;
         }
         .table-thin tbody tr:hover { 
-            background-color: #eff6ff !important; /* Biru tajam modern */
-            outline: 1px solid #bfdbfe;
+            background-color: #e0f2fe !important; 
+            outline: 1px solid #38bdf8;
         }
         #table-laporan-elem th, 
         #table-laporan-elem td {
-            padding: 8px 11px !important;
+            padding: 5px 8px !important;
         }
         .btn-modern { background: #4318ff; color: #fff; border: none; border-radius:6px; padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s ease; }
         .btn-modern:hover { background: #3311db; }
@@ -636,9 +638,38 @@
         }
         .menu-trigger-icon { display: none; }
         @media (max-width: 1024px) { .grid-main { grid-template-columns: 1fr; } }
-        @media (max-width: 768px) { 
-            /* Fix Login Wrapper on Mobile (HP) */
-            .login-left-illustration { display: none !important; }
+        /* --- TOMBOL LIPAT RESPONSIF DI HP (BUKU PENGECEKAN) --- */
+            .bpc-btn-desktop-group {
+                display: none !important; /* Sembunyikan jejeran tombol lebar di HP */
+            }
+            .bpc-mobile-dropdown-wrapper {
+                display: inline-block !important; /* Munculkan tombol lipat di HP */
+                position: relative;
+            }
+            .bpc-mobile-dropdown-menu {
+                display: none;
+                position: absolute;
+                top: 110%;
+                left: 0;
+                background: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+                padding: 6px;
+                z-index: 999;
+                min-width: 220px;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .bpc-mobile-dropdown-menu.show {
+                display: flex !important;
+            }
+            .bpc-mobile-dropdown-menu .btn-modern {
+                width: 100% !important;
+                justify-content: flex-start !important;
+                padding: 8px 12px !important;
+                font-size: 12.5px !important;
+            }
             .login-wrapper-split { padding: 20px; justify-content: center; gap: 0; }
             .login-box { max-width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid #e0e5f2; }
             
@@ -2694,23 +2725,49 @@
             <!-- 6b. BUKU PENGECEKAN BBK GLOBAL -->
             <div id="view-buku-pengecekan" class="view-section">
               <div class="card">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:10px;">
                       <div>
-                          <h3 class="text-primary font-bold" style="margin-bottom: 4px;">Buku Pengecekan BBK</h3>
-                          <p style="font-size:12px; color:#8f9bba;">Data Rekapitulasi Hasil Pengecekan Bahan Baku</p>
+                          <h3 class="text-primary font-bold" style="margin-bottom: 4px; color:#000;">Buku Pengecekan BBK</h3>
+                          <p style="font-size:12px; color:#475569;">Data Rekapitulasi Hasil Pengecekan Bahan Baku</p>
                       </div>
-                      <div style="display: flex; gap: 8px;">
-                          <button id="btn-refresh-bpc" class="btn-modern" style="background:#f4f7fe; color:#4318ff; border: 1px solid #4318ff;" onclick="loadBbkGlobalData()">
-                              <svg style="width:14px; height:14px; margin-right:4px; vertical-align: middle;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Refresh
-                          </button>
-                          <button class="btn-modern" style="background:#fff; color:#10b981; border: 1px solid #10b981;" onclick="exportTableToExcel('bukuPengecekan', 'Rekap_Pengecekan_BBK')">
-                              <svg style="width:14px; height:14px; margin-right:4px; vertical-align: middle;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Export Excel
-                          </button>
-                          <button class="btn-modern" style="background:#ffedd5; color:#c2410c; border:1.5px solid #fdba74; font-weight:800; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(249,115,22,0.15);" onclick="openKomparasiPage()">
-                              <svg style="width:14px; height:14px; color:#c2410c;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                              Komparasi SJ vs Hasil Cek
-                          </button>
-                          <button class="btn-modern" id="btn-input-bbk-baru" onclick="clearBbkForm(); switchView('input-bbk')">+ Input Hasil Pengecekan</button>
+                      
+                      <!-- AREA TOMBOL: RESPONSIF DI HP & LAPTOP -->
+                      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                          
+                          <!-- 1. TOMBOL LIPAT (KHUSUS MUNCUL DI LAYAR HP) -->
+                          <div class="bpc-mobile-dropdown-wrapper" style="display: none;">
+                              <button type="button" class="btn-modern" onclick="toggleBpcMobileMenu(event)" style="background:#f1f5f9; color:#1e293b; border:1.5px solid #cbd5e1; font-weight:700; display:flex; align-items:center; gap:5px; height:38px; padding:0 12px;">
+                                  <span>⚙️ Menu Aksi</span> <span style="font-size:10px;">▼</span>
+                              </button>
+                              <div class="bpc-mobile-dropdown-menu" id="bpcMobileMenu">
+                                  <button class="btn-modern" style="background:#f4f7fe; color:#4318ff; border: 1px solid #4318ff;" onclick="loadBbkGlobalData(); toggleBpcMobileMenu();">
+                                      🔄 Refresh Data
+                                  </button>
+                                  <button class="btn-modern" style="background:#fff; color:#10b981; border: 1px solid #10b981;" onclick="exportTableToExcel('bukuPengecekan', 'Rekap_Pengecekan_BBK'); toggleBpcMobileMenu();">
+                                      📥 Export Excel
+                                  </button>
+                                  <button class="btn-modern" style="background:#ffedd5; color:#c2410c; border:1px solid #fdba74; font-weight:800;" onclick="openKomparasiPage(); toggleBpcMobileMenu();">
+                                      📊 Komparasi SJ vs Hasil Cek
+                                  </button>
+                              </div>
+                          </div>
+
+                          <!-- 2. TOMBOL REGULER (MUNCUL DI LAYAR LAPTOP / PC) -->
+                          <div class="bpc-btn-desktop-group" style="display: flex; gap: 8px;">
+                              <button id="btn-refresh-bpc" class="btn-modern" style="background:#f4f7fe; color:#4318ff; border: 1px solid #4318ff;" onclick="loadBbkGlobalData()">
+                                  <svg style="width:14px; height:14px; margin-right:4px; vertical-align: middle;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Refresh
+                              </button>
+                              <button class="btn-modern" style="background:#fff; color:#10b981; border: 1px solid #10b981;" onclick="exportTableToExcel('bukuPengecekan', 'Rekap_Pengecekan_BBK')">
+                                  <svg style="width:14px; height:14px; margin-right:4px; vertical-align: middle;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Export Excel
+                              </button>
+                              <button class="btn-modern" style="background:#ffedd5; color:#c2410c; border:1.5px solid #fdba74; font-weight:800; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(249,115,22,0.15);" onclick="openKomparasiPage()">
+                                  <svg style="width:14px; height:14px; color:#c2410c;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                                  Komparasi SJ vs Hasil Cek
+                              </button>
+                          </div>
+
+                          <!-- 3. TOMBOL UTAMA OPERATOR TETAP DI LUAR (HP & DESKTOP) -->
+                          <button class="btn-modern" id="btn-input-bbk-baru" style="background:#10b981; font-weight:800; height:38px; display:inline-flex; align-items:center;" onclick="clearBbkForm(); switchView('input-bbk')">+ Input Hasil Pengecekan</button>
                       </div>
                   </div>
                   <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
@@ -3681,7 +3738,7 @@
 
     <script>
         // 1. MASUKKAN URL TERBARU HASIL DEPLOY LANGKAH 1 KE DALAM TANDA KUTIP DI BAWAH INI:
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbw-1-1zwXbQ-u5HApw5c052baolnyU1RUADtiuevMnKX7zCAecV8VFtML3V9ISh8EQExA/exec";         
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyTHILlUuttnjBcf5_qsXy9eoBM9GXiWFjKs6caVdPHLuPawm9kgfKbRIK26QfDHOaD-Q/exec";         
 
         // 2. HELPER: Parser Nominal Desimal Aman (Presisi Angka Murni)
         function parseNominalFrontend(val) {
@@ -5193,8 +5250,22 @@
             renderPaginationButtons('laporan', 'pagination-laporan', renderLaporanTable);
         }
 
-        // --- BUKU PENGECEKAN: Load Data dari DATA_PENGECEKAN_BBK_GLOBAL ---
-        async function loadBbkGlobalData() {
+        // FUNGSI TOGGLE DROPDOWN MENU AKSI DI HP (BUKU PENGECEKAN)
+        function toggleBpcMobileMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('bpcMobileMenu');
+            if (menu) {
+                menu.classList.toggle('show');
+            }
+        }
+
+        // Tutup menu otomatis jika user mengklik sembarang tempat di luar menu
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('bpcMobileMenu');
+            if (menu && menu.classList.contains('show') && !e.target.closest('.bpc-mobile-dropdown-wrapper')) {
+                menu.classList.remove('show');
+            }
+        });
             const tbody = document.getElementById('tbody-buku-pengecekan');
             const btnRefresh = document.getElementById('btn-refresh-bpc');
             if(!tbody) return;
